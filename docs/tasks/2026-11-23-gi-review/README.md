@@ -16,6 +16,7 @@
 - [v12 软件世界空间 GI 的曲面暗斑](v12.md)
 - [v13 软件世界 GI 金属倒影与编辑器帧率](v13.md)
 - [v14 SSGI 与 DDGI 的实时金属倒影](v14.md)
+- [v15 世界空间 GI 平面光斑](v15.md)
 - [可复用经验](../../experience/RealtimeGiVerification.md)
 
 v5 已通过 Cornell 静置和灯光阶跃的 GPU 验证。剩余限制包括屏幕可见域、薄壁／低密度探针漏光、低迟滞和高增益下的残余波动，以及场景变动时的探针整体重置。公开技术契约在引擎 `docs/GlobalIllumination.md`。
