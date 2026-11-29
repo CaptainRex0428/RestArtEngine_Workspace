@@ -127,6 +127,8 @@ SSGI、屏幕空间和 DXR 探针的贡献、质量档位与实际状态已接�
 
 ## 抗锯齿完成与启动修复（2026-11-19，补充模型）
 
+2026-11-29 更新了暗色反射边缘、光泽反射重建与 DXR 探针下的 TAA 路由。[Cornell 抗锯齿回归](tasks/2026-11-19-antialiasing/v5.md)
+
 续接 Codex 中断的 AA 工作并修复引擎无法打开：FXAA resolve 曾把交换链目标写入跨帧成员 `aaResolvedImage`，原生 D3D12 在加载窗→编辑器窗 resize 时拒绝 `ResizeBuffers`。改为仅 TAA 历史持久，并在 resize 前释放 UI descriptor 借用与延迟对象。
 
 - 功能：Off／FXAA／TAA 项目设置与实时 UI；实时 DXR GI 与独立硬件 resolve 请求 TAA 时回退 FXAA；离屏工具预览 FXAA；数据视图关闭；Progressive PT 跳过额外 AA。
