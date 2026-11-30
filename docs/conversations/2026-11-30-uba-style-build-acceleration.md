@@ -80,7 +80,18 @@
 - 环境坑：本机 `NO_PROXY`/`no_proxy` 重复键会让 MSBuild/CMake 编译器探测报 MSB6001；所有构建与 configure 需经去代理变量的包装器启动。
 - 命令与变体复现：见 `build-acceleration-pilot.md` §3、§8。
 
-## 同步记录
+## 本轮续谈：工具形态与投入边界（2026-11-30）
+
+- 用户再次询问是否能为引擎做类似 UBA 的联编工具。本轮为可行性讨论，没有新增实现授权，未修改引擎代码、运行构建或部署节点。
+- 重新读取根构建配置与协作记录；引擎基线仍为 `9aa4e87`，工作区已有 CMake 加速实验及示例资产改动，全部保留。上文的 16.5 s / 68.3 s 等来自已有试点，不是本轮新测，也不能推广为其他机器的保证。
+- 技术上可做。建议将工具设计成独立构建辅助程序：构建入口 → 本地/远端执行后端 → 编译产物回收 → 本地链接。初版限定 Windows/MSVC，跨平台通过后端接口预留；Shader 热编译另立任务，不与 C++ 分发混成同一实施范围。
+- 若目标是尽快提速，先优化本地并行与无改动开销，再评估缓存；若目标包括工具研发和长期基础设施，可做自己的入口、节点管理、日志与统计，优先验证 FASTBuild 执行后端。FASTBuild 支持 MSVC、网络分发及缓存，但必须验证构建配置转换和 IDE 接入，不能假设当前 Premake/CMake 可直接无改动启用。
+- 若坚持自研执行后端，首版只做明确输入的单个 C++ 编译动作：依赖快照、工具链身份、隔离工作目录、输出校验、取消/断线重试与本地回退。缓存键必须覆盖影响结果的输入；真实编译错误应原样报告，不用静默回退掩盖。完整进程/文件系统虚拟化是后续独立的大工程。
+- 收益判断：多机更适合全量/大规模头文件变更；少数源文件增量可能被传输与调度开销抵消。历史数据只能帮助选试点，不能承诺线性加速；旧提案的工期、机器数量门槛和收益倍数均为估计。
+- 后续若进入实现，先确定主要痛点（增量、Release、切分支或 CI）及可用节点，再以单机、缓存、多机三种模式比较耗时、结果与调试信息正确性。
+- 本轮官方资料：[Epic UBA 远程编译介绍](https://dev.epicgames.com/documentation/en-us/unreal-engine/horde-unreal-build-accelerator-and-remote-compilation-tutorial-for-unreal-engine)、[FASTBuild 功能](https://www.fastbuild.org/docs/features.html)、[FASTBuild 分发要求](https://www.fastbuild.org/docs/features/distribution.html)。本轮未核验 UBA 授权条款，上文关于许可的绝对断言不作为本轮结论或采用依据；如考虑直接使用 UBA，需另行核验适用许可。
+
+### 原记录同步信息
 
 - 协作库提交：`d64ac3a`（本记录与相关文档的提交）
 - 远端：`origin/main`（以 `git -C local status -sb` 确认无 ahead/behind）
