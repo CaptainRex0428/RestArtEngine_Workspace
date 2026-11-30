@@ -11,7 +11,7 @@ from urllib.parse import unquote
 
 from PIL import Image
 
-GIF_LIMIT = 5_000_000  # Decimal MB, deliberately not PowerShell's binary 5MB.
+GIF_LIMIT = 4_000_000  # Decimal MB; the user lowered the series limit from 5 MB on 2026-11-30.
 FORMATS = {'.png': 'PNG', '.gif': 'GIF', '.jpg': 'JPEG', '.jpeg': 'JPEG'}
 
 

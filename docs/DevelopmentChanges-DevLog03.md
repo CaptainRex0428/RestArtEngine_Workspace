@@ -20,6 +20,50 @@
 
 工作区注意：审计期间 `Shaders/Private/Scene.hlsl`、`src/Renderer/SceneRenderer.cpp`、`Rhi.h`、`D3D11Rhi.cpp`、`D3D12Rhi.cpp`、`RhiInspection.h`、`tests/RhiInspectionTests.cpp`、`docs/GlobalIllumination.md` 和 Sandbox 资产持续被并发修改（GI probe 可视化收尾 + RHI instanced draw）。所有审计结论以提交 `26aaf1f` 为准，工作区改动不算已验证，也不进正文。**文档漂移修复不要现在做**：等工作区 GI 改动提交后再改公开文档，避免把两份改动混进同一个提交。
 
+## 0.1 2026-11-30 第二次准备：范围扩展到 168 提交
+
+用户 2026-11-30 要求「开始整理，我们又做了一部分的更新」，并明确正文必须有**实际截图和 GIF，单个 GIF 不超过 4 MB**。本轮在 11-20 准备的基础上：
+
+- 新增 51 个提交（`26aaf1f..9aa4e87`），区间从 117 扩到 **168 个提交**；`9aa4e87`（2026-11-30）是当前 HEAD，工作区还剩未提交的构建助手改动（`CMakeLists.txt`、`cmake/`、`scripts/Build*.ps1` 等，属工具链、不改运行时源码）。
+- 四份新审计：[GI 质量轮](audit-devlog03-gi-quality.md)（43 个 GI 提交）、[材质图](audit-devlog03-material-graph.md)（5 个提交）、[基建](audit-devlog03-infra.md)（D3D12 性能/诊断/工具链/构建助手）、以及 11-20 的四份基线审计（GI、RHI/DXR、AA/工具、UI/资产）。
+- 已按「必须真实运行」的要求开始采证据：E1–E4、E6、E7 已在当前 HEAD 构建上跑过并 PASS（见 [证据日志](../../artifacts/devlog03/EVIDENCE-2026-11-30.md)），GI/AA/材质图/硬件光追都有真实产物；正文里可写「本轮运行」的条目以此为准。
+- GIF 上限按用户要求改为 **4,000,000 字节**，已同步 [写作规范](ZhihuSeries.md) §6.6、`validate_media.py` 与 devlog skill。
+
+### 新提交带来的主题变化
+
+| 主题 | 提交量 | 对文章的影响 |
+| --- | --- | --- |
+| GI 质量轮 | 43 | 从「三档能跑」推进到「时域稳定、噪声可验收、反射可解释」；GI 由一节拆成两节：算法/回退 + 质量轮 |
+| 材质图 | 5 | 新功能：每材质贴图、节点连接、命名参数、每节点自定义 HLSL；走「其他变化」与截图，不抢 GI/RHI 篇幅 |
+| D3D12 性能/诊断 | 3 | 双提交槽、常量 256 B 切片、VSync 持久化、合成率/呈现状态；并入原生 D3D12 一节与 GI 质量一节 |
+| 工具链/构建助手 | 1 提交 + 未提交工作区 | Rider 工具链已提交；FASTBuild/Build.ps1 未提交，正文最多一句或放边界，不写成已验证能力 |
+
+### 修订后的 6 个技术模块
+
+| # | 标题方向 | 内容 | 主要证据 |
+| --- | --- | --- | --- |
+| 0 | 协作方法 | 分阶段、先证明一条链再换 API、失败保留、独立验收；本轮补充「先跑起来再写」 | 任务记录、真实失败日志 |
+| 1 | RHI 与声明式管线 | Pass 声明 17 种、FeatureState 六态、后端选择/回退只包设备创建 | Pass/Feature 源码、启动四行、后端矩阵 |
+| 2 | 原生 D3D12 与原生 DXR | 共享 device/queue、视口偏移、资源状态；D3D12 双提交槽与常量分块 | 1440×900 编辑器截图、`dxrViewport` 报告、帧率累计数字 |
+| 3 | GI 五档与回退 | PT/SSGI/DDGI/软件世界 GI；反射 DXR→SSR→体素三层回退；质量档 Low/Medium/High/Custom；debug 11/12 + EV | Cornell 同机位：关 / DDGI / SSGI；世界 GI 面板；质量档官方数字 |
+| 4 | GI 质量轮 | 时域稳定（分表面重投影、历史窗口）、噪声/弧带/黑斑定位、能量上限、镜面精度、验收门槛 | 时间极差 P95 12.43→0.77 等；三后端 validation 0；GPU Pass 时间 |
+| 5 | 抗锯齿与阴影 | FXAA/TAA（无物体 MV、DXR 图像强制 FXAA）、4096²+4×4 PCF、材质深度门控 | AA 自测 MAE、AA 三模式夹具图、TAA resolve/present 0.009/0.023 ms |
+| 6 | 材质图 + 其他变化 | 材质图 400–600 字带图；内容浏览器/描边/加载进度/诊断 UI/构建助手一段话 | 材质图编辑器截图、启动 GIF、其他变化一张 |
+
+### 本轮已跑出的 A 级证据（摘要）
+
+- E1 软件 GI 序列（D3D11）：DDGI 中位 GPU 帧 2.339 ms、SSGI 2.637 ms；64 帧收敛 + 改灯响应 + 遮挡/轨道序列，PASS。
+- E2 质量档（D3D11）：SSGI 低/中/高 1.326/1.757/3.698 ms（trace 0.174/0.588/2.172 ms）；DDGI 0.583/0.591/0.867 ms；独立 SSR 反射红/蓝墙 delta≈0.0075。
+- E3 世界 GI（D3D11）：near-mirror 命中 4721/4721、误中 82，neighbour 941/941、误中 0，稳态 GPU 帧 0.078 ms（320×192）。
+- E4 AA（D3D11）：边缘 ROI MAE Off 23.329 / FXAA 15.782 / TAA(48 帧) 5.368；移动相机 16.624 vs 23.266；8 项 PASS。
+- E6 DXR 渐进 GI（混合后端）：20 项 PASS，1117 dispatches，errors 0。
+- E7 材质图（D3D11）：2 项 PASS；编辑器 1100×1010 真实截图。
+- E8 硬件光追（混合后端）：15 项 PASS，223 dispatches，0 错误；1440×900 项目设置截图。
+- E9 原生 D3D12（DXR）：8 项 PASS，validation 0；原生 DXR 硬件预览 + Realtime GI（4/8 samples、per-object motion、temporal+spatial denoiser），不建 D3D11 device；1440×900 原生 DXR 实时 GI 截图。
+- E10 启动 Shader 编译进度：真实连续窗口录制，编码 GIF 716×402、18 s、**2,177,720 B**（≤4 MB）。
+- 已暂存媒体（8 PNG + 1 GIF，清单与来源见 `artifacts/devlog03/MEDIA-manifest.md`）：GI 关/DDGI/SSGI 同机位、软件世界 GI 设置、AA 三模式、材质图编辑器、原生 DXR 实时 GI、后端设置、启动编译 GIF。
+- 待补：阴影 2×2 vs 4×4 同机位；GI probes 截图（桌面捕获受前台窗口干扰，已删）；相机运动 GIF（未获可用片段，不拼帧伪造）。
+
 ## 1. 边界
 
 | 项 | 值 | 说明 |
