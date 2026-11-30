@@ -34,5 +34,6 @@ Codex 与 DeepSeek 共用此索引，任务开始按问题查阅，收尾按 [�
 | 编辑器全流程自测 | [EditorSmoke.md](experience/EditorSmoke.md) | 非前台会话的窗口激活、测试夹具重入、滚动断言、Project Settings disabled 作用域 |
 | 隔离测试与交付 | [交付技能](../../.agents/skills/restarengine-delivery/SKILL.md) | 避免真实工程被自测改写、构建锁、有效证据选择 |
 | 续接、资产迁移与历史审计 | [协作经验](AgentDevelopment.md#续接与证据管理经验)、[历史审计](DevelopmentChanges-AfterDevLog02.md) | 模型切换、旧证据失效、GUID／格式迁移 |
+| 构建加速、PCH/Unity 与分布式编译选型 | [BuildAcceleration.md](experience/BuildAcceleration.md) | 编译慢、`/MP` 缺失、PCH/Unity 取舍、缓存/分布式工具决策、MSVC `/Z7` 与依赖扫描 |
 
 新增条目使用“场景 → 原因 → 做法 → 验证 → 边界 → 来源”；已有结论优先修订原条目。过时条目注明替代位置和更正依据。规则仍有效但原始证据不在本机时，说明其历史性质。

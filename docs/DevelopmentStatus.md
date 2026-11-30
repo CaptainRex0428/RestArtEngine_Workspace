@@ -1,3 +1,13 @@
+## 构建加速调研与 UBA-lite 提案（2026-11-30）
+
+用户提出"能不能给引擎编译做一个像 UBA（Unreal Build Accelerator）那样的联编/分布式编译工具"。本轮只做调研、实验与提案，未进入实现；引擎仅留未提交的实验补丁（默认关闭）。
+
+- 结论：16C/32T 单机上 Debug 干净重建 16.5 s、Release 68.3 s、链接 0.5 s，分布式收益上限低（Debug <1.5×），**不值得自研 UBA 仿制品**；瓶颈不在算力，而在 CMake 路径缺 `/MP`（106.2 s，6.4×）、无改动构建 7 s、20.7 GB 陈旧 `build/` 目录和公共头扇出（28/59 TU）。
+- 实测：PCH Debug 1.13×、Unity 1.19×、Release 1.02×；全量 Unity 因 17 个 smoke 驱动匿名命名空间重名而编译失败（68 行 C2374/C2084）。
+- 交付：[方案提案](design/build-acceleration.md)、[PCH/Unity 实测](design/build-acceleration-pilot.md)、[UBA 调研](learning/uba-and-distributed-cxx-builds.md)、[讨论记录](conversations/2026-11-30-uba-style-build-acceleration.md)、[经验](experience/BuildAcceleration.md)。
+- 实验补丁（未提交、默认 OFF）：`cmake/BuildAcceleration.cmake` 的 `RA_MP`/`RA_PCH`/`RA_UNITY_BUILD`。Lead 复核：默认 CMake 构建 106.1 s 与试点一致，PCH+Unity 全解决方案重建 24.2 s，premake 主路径增量构建 0 错误。
+- 下一步 Phase 0：CMake 补 `/MP`、去掉无改动构建里的 PowerShell、清理历史 build 目录、公共头治理；Phase 1 缓存试点等用户确认。
+
 ## 逐材质节点与手写 HLSL（2026-11-30）
 
 独立材质编辑器可为每个材质配置贴图、命名输入、节点连接与 HLSL 函数体，前向、延迟及材质球共用图结果。严格 DX11 与原生 DX12 已完成专项像素读回和保存重开验证，CTest 31/31。图材质的 DXR 回退、当前采样与输出范围见[任务记录](tasks/2026-11-30-material-graph/README.md)。
