@@ -1,52 +1,86 @@
-﻿# UBA 寮忚仈缂?鏋勫缓鍔犻€熷伐鍏疯璁鸿褰曪紙2026-11-30锛?
-鐘舵€侊細璁ㄨ璁板綍锛忔柟妗堟彁妗堬紙**涓嶅惈瀹炵幇鎺堟潈**锛夛紱寮曟搸浠ｇ爜鏄惁鏀瑰姩锛?*鏄紙浠呭疄楠岃ˉ涓侊紝鏈彁浜わ紝榛樿鍏ㄩ儴鍏抽棴锛?*銆?鍙備笌锛氱敤鎴枫€佷富 agent锛圠ead锛夈€乽ba-scout锛堣皟鐮旓級銆乥uild-pilot锛堝疄楠岋級銆?鍩虹嚎锛氬紩鎿?`9aa4e87`锛坄master`锛夛紝鍗忎綔搴?`fa5fb00`銆?
-鍏宠仈锛歔鏋勫缓鍔犻€熸柟妗堬紙鎻愭锛塢(../design/build-acceleration.md)銆乕PCH/Unity 瀹炴祴](build-acceleration-pilot.md)銆乕UBA 璋冪爺绗旇](../learning/uba-and-distributed-cxx-builds.md)銆乕鏋勫缓鍔犻€熺粡楠宂(../experience/BuildAcceleration.md)銆?
-## 鑳屾櫙
+# UBA 式联编/构建加速工具讨论记录（2026-11-30）
 
-鐢ㄦ埛闂細"閽堝浜庢垜浠殑寮曟搸缂栬瘧锛岃兘涓嶈兘涔熸暣涓€涓儚 UBA锛圲nreal Build Accelerator锛夐偅鏍风殑鑱旂紪宸ュ叿锛?
+状态：讨论记录／方案提案（**不含实现授权**）；引擎代码是否改动：**是（仅实验补丁，未提交，默认全部关闭）**。
+参与：用户、主 agent（Lead）、uba-scout（调研）、build-pilot（实验）。
+基线：引擎 `9aa4e87`（`master`），协作库 `fa5fb00`。
 
-闇€瑕佸洖绛斾笁浠朵簨锛氣憼 UBA 鍒板簳鍋氫粈涔堛€佹垜浠兘涓嶈兘/璇ヤ笉璇ヤ豢锛涒憽 浠?RestArtEngine 鐨勮妯★紝鍔犻€熺┖闂存湁澶氬ぇ锛涒憿 濡傛灉瑕佸仛锛屽悎鐞嗙殑褰㈡€佸拰鎴愭湰鏄粈涔堛€?
-## 闂涓庣粨璁?
-### Q1锛氱敤鎴疯鐨?鑱旂紪"鎸囦粈涔堬紵
+关联：[构建加速方案（提案）](../design/build-acceleration.md)、[PCH/Unity 实测](build-acceleration-pilot.md)、[UBA 调研笔记](../learning/uba-and-distributed-cxx-builds.md)、[构建加速经验](../experience/BuildAcceleration.md)。
 
-- 缁撹锛氫腑鏂囪澧冮噷"鑱旂紪"甯告寚 **jumbo/unity build**锛堝悎骞剁炕璇戝崟鍏冿級锛屼絾"鍍?UBA 閭ｆ牱"鎸囩殑鏄?*鍒嗗竷寮忕紪璇?鏋勫缓鍔犻€熷眰**銆備袱鑰呮槸涓嶅悓涓滆タ锛屾湰杞袱鏉￠兘娴?鍒ゆ柇浜嗐€?- 璇佹嵁锛歎BA 瀹樻柟瀹氫綅鏄?Horde 鐨勬瀯寤轰换鍔℃墽琛屽眰锛屼笉鏄悎骞剁紪璇戯紙[璋冪爺绗旇](../learning/uba-and-distributed-cxx-builds.md) 搂1锛夈€?
-### Q2锛歎BA 鑳界洿鎺ユ嬁鏉ョ敤鍚楋紵
+## 背景
 
-- 缁撹锛?*涓嶈兘**銆俇BA 鏄?UE/Horde 婧愮爜锛屽彈 Unreal Engine EULA 绾︽潫锛岄潪寮€婧愩€佷笉鍙啀鍒嗗彂鎴栫Щ妞嶈繘绗笁鏂瑰紩鎿庯紱鑳藉€熼壌鐨勫彧鏈?action graph 鈫?鎵ц鍣?鈫?鍙€夌紦瀛?VFS"鐨勮璁°€?- 鍙﹀锛歎BA 鏄?UE 5.5 鎵?Windows 鍙敤銆?.5 榛樿鍏炽€?.6 榛樿寮€锛涚ぞ鍖烘湁 5.6 榛樿寮€鍚悗 90 s鈫?5.5 min 鐨勫弽渚嬶紝闇€鍏堝害閲忋€?
-### Q3锛氭垜浠紩鎿庣幇鍦ㄧ紪璇戞湁澶氭參锛?
-- 缁撹锛?*鍦?`/MP` 涓嬪苟涓嶆參**锛欴ebug 骞插噣閲嶅缓 16.5 s銆丷elease 68.3 s銆侀摼鎺?0.5 s銆佸叕鍏卞ご澧為噺锛?8/59 TU锛?1.1 s锛涙棤鏀瑰姩鏋勫缓绾?7 s銆?- 浣?**CMake 璺緞缂?`/MP`**锛氬悓鏍锋槸 Debug 骞插噣閲嶅缓瑕?106.2 s锛屽樊 6.4脳銆俻remake 涓昏矾寰勫凡寮€ `/MP`銆?
-### Q4锛氬仛 UBA 寮忓垎甯冨紡缂栬瘧鍊间笉鍊硷紵
+用户问："针对于我们的引擎编译，能不能也整一个像 UBA（Unreal Build Accelerator）那样的联编工具？"
 
-- 缁撹锛?*鍗曚汉鍗曟満涓嶅€煎緱**銆侱ebug 缂栬瘧鍙墿 10.7 s锛岀鍒扮鍥哄畾鎴愭湰绾?6 s锛? 鍙版満鍣ㄧ悊璁烘渶濂戒篃灏?1.5鈥?.8脳銆俁elease锛堢紪璇?63 s锛夋湁 2鈥?脳 绌洪棿锛屼絾棰戠巼浣庯紝涓旇浠樺嚭 3鈥? 鍛ㄥ伐绋?+ 宸ュ叿閾?PDB 涓€鑷存€ч闄┿€?- 缂撳瓨锛堝唴瀹瑰鍧€澶嶇敤 obj锛夋瘮鍒嗗竷寮忔洿鐜板疄锛氭晳鐨勬槸 clean/鍒囧垎鏀?CI 鐨勯噸澶嶅叏閲忥紝涓嶆晳鏃ュ父鍗曟枃浠跺閲忋€?
-### Q5锛氶偅鐜板湪鏈€鍊煎緱鍋氱殑鏄粈涔堬紵
+需要回答三件事：① UBA 到底做什么、我们能不能/该不该仿；② 以 RestArtEngine 的规模，加速空间有多大；③ 如果要做，合理的形态和成本是什么。
 
-- 缁撹锛歅hase 0 鏋勫缓鍗敓锛屾寜鎬т环姣旓細
-  1. CMake 琛?`/MP`锛堜竴琛岋紝6.4脳锛夛紱
-  2. 鏃犳敼鍔ㄦ瀯寤哄幓 PowerShell锛? s鈫?鈥? s锛夛紱
-  3. 娓呯悊 20.7 GB 闄堟棫 `build/*`锛?  4. 鍏叡澶存不鐞嗭紙`TraceProfiler.h` 鎵囧嚭 28 TU锛沗nlohmann/json` 21 TU锛夛紱
-  5. 缁熶竴 `/Z7` 涓哄皢鏉ョ紦瀛橀摵璺紱
-  6. 锛堝緟瀹氾級17 涓?`app/*Smoke.cpp` 鏄惁绉诲嚭榛樿鏋勫缓銆?- PCH/Unity 瀹炴祴鏀剁泭 1.13脳/1.19脳锛圖ebug锛夈€丷elease 1.02脳锛?*涓嶅€煎緱杩涗富鏋勫缓**锛涘叏閲?Unity 杩樹細鍥?smoke 椹卞姩鍖垮悕鍛藉悕绌洪棿閲嶅悕鑰岀紪璇戝け璐ワ紙瀹炴祴 68 琛岄敊璇級銆?
-### Q6锛氬鏋滃氨鏄兂鑷繁鍋氫竴涓紝搴旇鍋氭垚浠€涔堟牱锛?
-- 缁撹锛氬仛 **RA-Build = `ra-cl` 鍖呰鍣?+ 鏈満/鍏变韩缂撳瓨 +锛堝彲閫夛級LAN agent**锛屼笉纰拌繘绋嬭櫄鎷熷寲/杩滅閾炬帴/PDB 鍚堝苟锛涚敤 `Directory.Build.props` 鐨?`ClToolPath` 闆嗘垚锛屼笉鏀?premake/CMake 鏋勫缓鍥撅紱浠讳綍寮傚父鍥為€€鍘熺敓 `cl`銆?- 宸ユ湡锛堝垽鏂級锛氱紦瀛?PoC 1鈥? 鍛ㄣ€佺ǔ瀹?3鈥? 鍛紱LAN 鍒嗗竷寮?3鈥? 鍛紱UBA 绾т笉鑷爺銆?- 鍐崇瓥闂細Phase 1 鍚庤嫢姣忔湀浠嶆氮璐?>1 浜烘棩鍐嶈€冭檻 Phase 2銆?
-## 鏂规涓庡彇鑸?
-| 鏂规 | 鎴愭湰 | 鏀剁泭 | 椋庨櫓 | 缁撹 |
+## 问题与结论
+
+### Q1：用户说的"联编"指什么？
+
+- 结论：中文语境里"联编"常指 **jumbo/unity build**（合并翻译单元），但"像 UBA 那样"指的是**分布式编译/构建加速层**。两者是不同东西，本轮两条都测/判断了。
+- 证据：UBA 官方定位是 Horde 的构建任务执行层，不是合并编译（[调研笔记](../learning/uba-and-distributed-cxx-builds.md) §1）。
+
+### Q2：UBA 能直接拿来用吗？
+
+- 结论：**不能**。UBA 是 UE/Horde 源码，受 Unreal Engine EULA 约束，非开源、不可再分发或移植进第三方引擎；能借鉴的只有"action graph → 执行器 → 可选缓存/VFS"的设计。
+- 另外：UBA 是 UE 5.5 才 Windows 可用、5.5 默认关、5.6 默认开；社区有 5.6 默认开启后 90 s→15.5 min 的反例，需先度量。
+
+### Q3：我们引擎现在编译有多慢？
+
+- 结论：**在 `/MP` 下并不慢**：Debug 干净重建 16.5 s、Release 68.3 s、链接 0.5 s、公共头增量（28/59 TU）11.1 s；无改动构建约 7 s。
+- 但 **CMake 路径缺 `/MP`**：同样是 Debug 干净重建要 106.2 s，差 6.4×。premake 主路径已开 `/MP`。
+
+### Q4：做 UBA 式分布式编译值不值？
+
+- 结论：**单人单机不值得**。Debug 编译只剩 10.7 s，端到端固定成本约 6 s；4 台机器理论最好也就 1.5–1.8×。Release（编译 63 s）有 2–4× 空间，但频率低，且要付出 3–6 周工程 + 工具链/PDB 一致性风险。
+- 缓存（内容寻址复用 obj）比分布式更现实：救的是 clean/切分支/CI 的重复全量，不救日常单文件增量。
+
+### Q5：那现在最值得做的是什么？
+
+- 结论：Phase 0 构建卫生，按性价比：
+  1. CMake 补 `/MP`（一行，6.4×）；
+  2. 无改动构建去 PowerShell（7 s→1–2 s）；
+  3. 清理 20.7 GB 陈旧 `build/*`；
+  4. 公共头治理（`TraceProfiler.h` 扇出 28 TU；`nlohmann/json` 21 TU）；
+  5. 统一 `/Z7` 为将来缓存铺路；
+  6. （待定）17 个 `app/*Smoke.cpp` 是否移出默认构建。
+- PCH/Unity 实测收益 1.13×/1.19×（Debug）、Release 1.02×，**不值得进主构建**；全量 Unity 还会因 smoke 驱动匿名命名空间重名而编译失败（实测 68 行错误）。
+
+### Q6：如果就是想自己做一个，应该做成什么样？
+
+- 结论：做 **RA-Build = `ra-cl` 包装器 + 本机/共享缓存 +（可选）LAN agent**，不碰进程虚拟化/远端链接/PDB 合并；用 `Directory.Build.props` 的 `ClToolPath` 集成，不改 premake/CMake 构建图；任何异常回退原生 `cl`。
+- 工期（判断）：缓存 PoC 1–2 周、稳定 3–4 周；LAN 分布式 3–6 周；UBA 级不自研。
+- 决策门：Phase 1 后若每月仍浪费 >1 人日再考虑 Phase 2。
+
+## 方案与取舍
+
+| 方案 | 成本 | 收益 | 风险 | 结论 |
 | --- | --- | --- | --- | --- |
-| 浠€涔堥兘涓嶅仛锛屽彧琛?`/MP` | 1 琛?+ 鍥炲綊 | CMake 璺緞 6.4脳 | 鏋佷綆 | **蹇呭仛** |
-| PCH | 1鈥? 澶?+ 闀挎湡缁存姢澶寸櫧鍚嶅崟 | Debug 1.13脳 | `/FI` 椤哄簭銆?24 MB 浜х墿 | 涓嶅仛锛堜繚鐣?opt-in锛?|
-| Unity/jumbo | 1鈥? 澶?+ 鎺掗櫎娓呭崟 | Debug 1.19脳銆丷elease 1.02脳 | smoke 椹卞姩閲嶅悕銆佹壒鍐呬覆琛?| 涓嶅仛 |
-| sccache 鏈湴/浜戠紦瀛?| 1鈥? 澶?| 閲嶅鍏ㄩ噺鎺ヨ繎鍏嶈垂 | VS 鐢熸垚鍣ㄩ泦鎴愮粫銆侀渶 `/Z7` | 鍊煎緱璇曠偣锛圥hase 1 棣栭€夛級 |
-| 鑷爺 `ra-cl` 缂撳瓨 | 1鈥? 鍛?PoC | 鍚屼笂锛屽彲鎺ф€ф洿濂?| 缂撳瓨姝ｇ‘鎬с€丗ileTracker | 鑻?sccache 涓嶆弧瓒冲啀涓?|
-| 鑷爺 LAN 鍒嗗竷寮?| 3鈥? 鍛?| Release 2鈥?脳銆丏ebug <1.5脳 | 宸ュ叿閾?PDB/缃戠粶 | 涓嶆帹鑽愶紙鍏堣瘎浼?FASTBuild/Incredibuild锛?|
-| 浠?UBA 鍏ㄥ姛鑳?| 浜烘湀绾?| 瑙勬ā涓嶅尮閰?| 璁稿彲+姝ｇ‘鎬?| 涓嶅仛 |
+| 什么都不做，只补 `/MP` | 1 行 + 回归 | CMake 路径 6.4× | 极低 | **必做** |
+| PCH | 1–2 天 + 长期维护头白名单 | Debug 1.13× | `/FI` 顺序、124 MB 产物 | 不做（保留 opt-in） |
+| Unity/jumbo | 1–2 天 + 排除清单 | Debug 1.19×、Release 1.02× | smoke 驱动重名、批内串行 | 不做 |
+| sccache 本地/云缓存 | 1–2 天 | 重复全量接近免费 | VS 生成器集成绕、需 `/Z7` | 值得试点（Phase 1 首选） |
+| 自研 `ra-cl` 缓存 | 1–2 周 PoC | 同上，可控性更好 | 缓存正确性、FileTracker | 若 sccache 不满足再上 |
+| 自研 LAN 分布式 | 3–6 周 | Release 2–4×、Debug <1.5× | 工具链/PDB/网络 | 不推荐（先评估 FASTBuild/Incredibuild） |
+| 仿 UBA 全功能 | 人月级 | 规模不匹配 | 许可+正确性 | 不做 |
 
-## 鏈喅闂
+## 未决问题
 
-- 鐥涚偣鎺掑簭锛氭棩甯稿閲?/ 鍒囧垎鏀?/ Release 鍏ㄩ噺 / CI锛屽摢涓渶鐥涳紵
-- 鏄惁鏈夌浜屽彴 Windows 鏈哄櫒鎴栧眬鍩熺綉鏋勫缓鏈猴紵娌℃湁鍒?Phase 2 涓嶆垚绔嬨€?- 鏄惁鎺ュ彈 `/Z7` 浣滀负榛樿璋冭瘯淇℃伅鏍煎紡锛?- CMake 鐨?`/MP` 淇鏄洿鎺ヨ繘榛樿杩樻槸鍏?opt-in锛?- 鑷爺鍔ㄦ満涓?鏁堢巼"涓?閫犺疆瀛?鍐欏垎浜?鐨勬潈閲嶏紵
-- `app/*Smoke.cpp` 鑳藉惁閮ㄥ垎绉诲嚭榛樿鏋勫缓锛?
-## 璇佹嵁涓庢簮鐮侀敋鐐?
-- 瀹為獙琛ヤ竵锛堟湭鎻愪氦锛夛細`CMakeLists.txt`锛堝紩鍏?`cmake/BuildAcceleration.cmake`銆乁nity 鎺掗櫎 app/ImGuizmo銆佺洰鏍囧簲鐢ㄥ嚱鏁帮級銆乣cmake/BuildAcceleration.cmake`锛坄RA_MP`/`RA_PCH`/`RA_UNITY_BUILD` 榛樿 OFF锛夈€乣cmake/ra_pch.h`銆?- 瀹炴祴锛歚build-acceleration-pilot.md` 搂4锛堟暟瀛楄〃锛夈€伮?锛堟纭€э級銆伮?锛堝け璐ヨ褰曪級銆?- Lead 澶嶆牳锛氶粯璁?CMake 閲嶅缓 106.1 s锛堜笌璇曠偣涓€鑷达級锛汸CH+Unity 鍏ㄨВ鍐虫柟妗堥噸寤?24.2 s锛堝惈涓や釜闈欐€佸簱锛夛紝閫€鍑虹爜 0锛沺remake 璺緞 header touch 鍚庡閲?13.4 s锛岄€€鍑虹爜 0銆?- 鐜鍧戯細鏈満 `NO_PROXY`/`no_proxy` 閲嶅閿細璁?MSBuild/CMake 缂栬瘧鍣ㄦ帰娴嬫姤 MSB6001锛涙墍鏈夋瀯寤轰笌 configure 闇€缁忓幓浠ｇ悊鍙橀噺鐨勫寘瑁呭櫒鍚姩銆?- 鍛戒护涓庡彉浣撳鐜帮細瑙?`build-acceleration-pilot.md` 搂3銆伮?銆?
-## 鍚屾璁板綍
+- 痛点排序：日常增量 / 切分支 / Release 全量 / CI，哪个最痛？
+- 是否有第二台 Windows 机器或局域网构建机？没有则 Phase 2 不成立。
+- 是否接受 `/Z7` 作为默认调试信息格式？
+- CMake 的 `/MP` 修复是直接进默认还是先 opt-in？
+- 自研动机中"效率"与"造轮子/写分享"的权重？
+- `app/*Smoke.cpp` 能否部分移出默认构建？
 
-- 鍗忎綔搴撴彁浜わ細`<寰呭～>`
-- 杩滅锛歚origin/main`锛堜互 `git -C local status -sb` 纭鏃?ahead/behind锛?
+## 证据与源码锚点
+
+- 实验补丁（未提交）：`CMakeLists.txt`（引入 `cmake/BuildAcceleration.cmake`、Unity 排除 app/ImGuizmo、目标应用函数）、`cmake/BuildAcceleration.cmake`（`RA_MP`/`RA_PCH`/`RA_UNITY_BUILD` 默认 OFF）、`cmake/ra_pch.h`。
+- 实测：`build-acceleration-pilot.md` §4（数字表）、§5（正确性）、§6（失败记录）。
+- Lead 复核：默认 CMake 重建 106.1 s（与试点一致）；PCH+Unity 全解决方案重建 24.2 s（含两个静态库），退出码 0；premake 路径 header touch 后增量 13.4 s，退出码 0。
+- 环境坑：本机 `NO_PROXY`/`no_proxy` 重复键会让 MSBuild/CMake 编译器探测报 MSB6001；所有构建与 configure 需经去代理变量的包装器启动。
+- 命令与变体复现：见 `build-acceleration-pilot.md` §3、§8。
+
+## 同步记录
+
+- 协作库提交：`d64ac3a`（本记录与相关文档的提交）
+- 远端：`origin/main`（以 `git -C local status -sb` 确认无 ahead/behind）
