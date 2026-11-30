@@ -7,4 +7,5 @@
 - [v3 材质参数提示、示例和 HLSL 着色](v3.md)
 - [v4 光标位置的只读 HLSL 提示](v4.md)
 - [v5 命名输入、默认值和函数输出](v5.md)
+- [v6 跨构建启动的材质图常量布局](v6.md)
 - [讨论记录](../../conversations/2026-11-30-material-graph.md)与[验收经验](../../experience/MaterialGraph.md)
