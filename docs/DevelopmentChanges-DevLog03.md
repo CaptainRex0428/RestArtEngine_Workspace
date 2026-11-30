@@ -1,48 +1,26 @@
-# DevLog03 准备：范围、模块与证据计划
+# DevLog03 写作底稿
 
-> 本页只保留本地，不提交、不发布。它是 DevLog03 的审计汇总与写作计划；逐提交细节分散在四份专项审计里，本页负责把它们拼成可执行的准备状态。
-> 准备日期：2026-11-20（Asia/Shanghai）。写作规范 [ZhihuSeries](ZhihuSeries.md)，底稿 [ZhihuSeriesLedger](ZhihuSeriesLedger.md)。
+> 内部文件。逐提交细节在七份审计里，本页只记范围、模块、证据和待办。
+> 更新：2026-11-30。写作规范 [ZhihuSeries](ZhihuSeries.md)，底稿 [ZhihuSeriesLedger](ZhihuSeriesLedger.md)。
 
-## 0. 现在到哪一步
+## 1. 范围
 
-用户本轮要求：开始准备 DevLog03；等 GI 问题修好后再写正文；中间提交很多，重点讲 GI、RHI、抗锯齿、硬件光追等渲染层，UI 与其他简单开发只简单提。
+起点 `4193f55`（DevLog02 正文头写的终点），候选终点 `21f06ed`（2026-11-30）。171 个提交。工作区还有未提交的构建助手改动（`CMakeLists.txt`、`cmake/`、`scripts/Build*.ps1`），终点等它们提交后再冻结。对外版本 `v0.4.0`，发布日未定。
 
-本轮完成的是**准备**，不是正文：
+区间分两段：
 
-- 确认起点、当前 HEAD、两期之间的 117 个提交和时间分布；
-- 四份只读专项审计（GI / RHI-DXR / AA-阴影-工具 / UI-资产），全部只读，未构建、未运行引擎、未改任何被跟踪文件；
-- 把 117 个提交逐条归到模块，找出四份审计没覆盖的 16 个提交并归类，做到 117/117 有归属；
-- 定模块方案、证据现状、升 A 的重跑清单、媒体拍摄清单、文档漂移清单和待确认问题。
+1. **10-26～10-31 补课期**：选中描边、内容浏览器与 `.rasset`/GUID、Asset Details 与网格 Slot、诊断工具首版、相机/五灯/网格属性/控制台集成、渐进 DXR GI 与实时 GI 首版、README 重写、Cornell Box 示例。
+2. **11-18～11-30 渲染期**：加载进度、原生 D3D12 主后端、FXAA/TAA、4096²+4×4 PCF、原生 DXR、实时 GI 质量轮（SSGI/DDGI/世界 GI/反射/时域）、材质图与每节点 HLSL。
 
-**结论**：现在可以停在「等 GI 修复提交」这一步。文章结构、源码候选、对比图方案和重跑命令都已就位；缺的是终点 commit 和最后的证据重跑。
+`9aa4e87` 之后又有 3 个材质与编辑器提交（`fb598fa`、`e7ae8a5`、`21f06ed`：HLSL 语法提示、图节点输入声明、输入默认值）。材质编辑器界面变了，`06-material-graph.png` 要重拍。
 
-**2026-11-21 用户确认**：正式终点取「GI 修复提交之后，再补一组公开文档漂移修复」的最后一个引擎提交；对外版本写 `v0.4.0`；计划发布日 `2026-11-23`（文件名日期同）；正文按**方案 A（6 个技术节）**。
+四份基线审计：GI、RHI/DXR、AA/阴影/工具、UI/资产。三份增量审计：GI 质量轮（43 个 GI 提交）、材质图（5 个提交）、基建（D3D12 性能/诊断/工具链/构建助手）。
 
-工作区注意：审计期间 `Shaders/Private/Scene.hlsl`、`src/Renderer/SceneRenderer.cpp`、`Rhi.h`、`D3D11Rhi.cpp`、`D3D12Rhi.cpp`、`RhiInspection.h`、`tests/RhiInspectionTests.cpp`、`docs/GlobalIllumination.md` 和 Sandbox 资产持续被并发修改（GI probe 可视化收尾 + RHI instanced draw）。所有审计结论以提交 `26aaf1f` 为准，工作区改动不算已验证，也不进正文。**文档漂移修复不要现在做**：等工作区 GI 改动提交后再改公开文档，避免把两份改动混进同一个提交。
-
-## 0.1 2026-11-30 第二次准备：范围扩展到 168 提交
-
-用户 2026-11-30 要求「开始整理，我们又做了一部分的更新」，并明确正文必须有**实际截图和 GIF，单个 GIF 不超过 4 MB**。本轮在 11-20 准备的基础上：
-
-- 新增 51 个提交（`26aaf1f..9aa4e87`），区间从 117 扩到 **168 个提交**；`9aa4e87`（2026-11-30）是当前 HEAD，工作区还剩未提交的构建助手改动（`CMakeLists.txt`、`cmake/`、`scripts/Build*.ps1` 等，属工具链、不改运行时源码）。
-- 四份新审计：[GI 质量轮](audit-devlog03-gi-quality.md)（43 个 GI 提交）、[材质图](audit-devlog03-material-graph.md)（5 个提交）、[基建](audit-devlog03-infra.md)（D3D12 性能/诊断/工具链/构建助手）、以及 11-20 的四份基线审计（GI、RHI/DXR、AA/工具、UI/资产）。
-- 已按「必须真实运行」的要求开始采证据：E1–E4、E6、E7 已在当前 HEAD 构建上跑过并 PASS（见 [证据日志](../../artifacts/devlog03/EVIDENCE-2026-11-30.md)），GI/AA/材质图/硬件光追都有真实产物；正文里可写「本轮运行」的条目以此为准。
-- GIF 上限按用户要求改为 **4,000,000 字节**，已同步 [写作规范](ZhihuSeries.md) §6.6、`validate_media.py` 与 devlog skill。
-
-### 新提交带来的主题变化
-
-| 主题 | 提交量 | 对文章的影响 |
-| --- | --- | --- |
-| GI 质量轮 | 43 | 从「三档能跑」推进到「时域稳定、噪声可验收、反射可解释」；GI 由一节拆成两节：算法/回退 + 质量轮 |
-| 材质图 | 5 | 新功能：每材质贴图、节点连接、命名参数、每节点自定义 HLSL；走「其他变化」与截图，不抢 GI/RHI 篇幅 |
-| D3D12 性能/诊断 | 3 | 双提交槽、常量 256 B 切片、VSync 持久化、合成率/呈现状态；并入原生 D3D12 一节与 GI 质量一节 |
-| 工具链/构建助手 | 1 提交 + 未提交工作区 | Rider 工具链已提交；FASTBuild/Build.ps1 未提交，正文最多一句或放边界，不写成已验证能力 |
-
-### 修订后的 6 个技术模块
+### 模块
 
 | # | 标题方向 | 内容 | 主要证据 |
 | --- | --- | --- | --- |
-| 0 | 协作方法 | 分阶段、先证明一条链再换 API、失败保留、独立验收；本轮补充「先跑起来再写」 | 任务记录、真实失败日志 |
+| 0 | 协作方法 | 分阶段、先证明一条链再换 API、失败保留、独立验收；这一阶段额外补了「先跑起来再写」 | 任务记录、真实失败日志 |
 | 1 | RHI 与声明式管线 | Pass 声明 17 种、FeatureState 六态、后端选择/回退只包设备创建 | Pass/Feature 源码、启动四行、后端矩阵 |
 | 2 | 原生 D3D12 与原生 DXR | 共享 device/queue、视口偏移、资源状态；D3D12 双提交槽与常量分块 | 1440×900 编辑器截图、`dxrViewport` 报告、帧率累计数字 |
 | 3 | GI 五档与回退 | PT/SSGI/DDGI/软件世界 GI；反射 DXR→SSR→体素三层回退；质量档 Low/Medium/High/Custom；debug 11/12 + EV | Cornell 同机位：关 / DDGI / SSGI；世界 GI 面板；质量档官方数字 |
@@ -50,7 +28,9 @@
 | 5 | 抗锯齿与阴影 | FXAA/TAA（无物体 MV、DXR 图像强制 FXAA）、4096²+4×4 PCF、材质深度门控 | AA 自测 MAE、AA 三模式夹具图、TAA resolve/present 0.009/0.023 ms |
 | 6 | 材质图 + 其他变化 | 材质图 400–600 字带图；内容浏览器/描边/加载进度/诊断 UI/构建助手一段话 | 材质图编辑器截图、启动 GIF、其他变化一张 |
 
-### 本轮已跑出的 A 级证据（摘要）
+### 实测结果（2026-11-30）
+
+构建：HEAD `9aa4e87`，`build/fastbuild-debug/RestArtEngine.exe`，SHA256 `36F59478…2FA6CD`，Debug + validation layer，RTX 5060。命令、日志和退出码在 `artifacts/devlog03/EVIDENCE-2026-11-30.md`。
 
 - E1 软件 GI 序列（D3D11）：DDGI 中位 GPU 帧 2.339 ms、SSGI 2.637 ms；64 帧收敛 + 改灯响应 + 遮挡/轨道序列，PASS。
 - E2 质量档（D3D11）：SSGI 低/中/高 1.326/1.757/3.698 ms（trace 0.174/0.588/2.172 ms）；DDGI 0.583/0.591/0.867 ms；独立 SSR 反射红/蓝墙 delta≈0.0075。
@@ -60,30 +40,14 @@
 - E7 材质图（D3D11）：2 项 PASS；编辑器 1100×1010 真实截图。
 - E8 硬件光追（混合后端）：15 项 PASS，223 dispatches，0 错误；1440×900 项目设置截图。
 - E9 原生 D3D12（DXR）：8 项 PASS，validation 0；原生 DXR 硬件预览 + Realtime GI（4/8 samples、per-object motion、temporal+spatial denoiser），不建 D3D11 device；1440×900 原生 DXR 实时 GI 截图。
-- E10 启动 Shader 编译进度：真实连续窗口录制，编码 GIF 716×402、18 s、**2,177,720 B**（≤4 MB）。
-- 已暂存媒体（8 PNG + 1 GIF，清单与来源见 `artifacts/devlog03/MEDIA-manifest.md`）：GI 关/DDGI/SSGI 同机位、软件世界 GI 设置、AA 三模式、材质图编辑器、原生 DXR 实时 GI、后端设置、启动编译 GIF。
-- 待补：阴影 2×2 vs 4×4 同机位；GI probes 截图（桌面捕获受前台窗口干扰，已删）；相机运动 GIF（未获可用片段，不拼帧伪造）。
+- E10 启动 Shader 编译进度：真实连续窗口录制，编码 GIF 716×402、18 s、**2,177,720 B**（≤4,000,000 B）。
 
-## 1. 边界
+媒体暂存 `artifacts/devlog03/media/`：GI 关/DDGI/SSGI 同机位、SSGI/DDGI 间接光、SSR 反射、软件世界 GI 设置、AA 三模式与全分辨率裁剪、材质图编辑器、原生 DXR 实时 GI 与硬件预览、后端设置、加载页静帧、启动编译 GIF。逐文件来源与字节见 `MEDIA-manifest.md`。
 
-| 项 | 值 | 说明 |
-| --- | --- | --- |
-| 起点 | `4193f55`（2026-10-26） | DevLog02 正文头写的终点，按规范优先于日期兜底 |
-| 上一期标签 | `DevLog02` = `cc68a1b`（同为 `v0.3.1`） | 比文章终点多两次收尾文档提交，正文没覆盖，也不在本期算引擎进展 |
-| 当前区间终点 | `26aaf1f`（2026-11-20，SSGI/软件 DDGI 修复） | 只是当前 HEAD |
-| 正式终点 | **GI 修复提交 + 文档漂移修复提交之后**（用户 2026-11-21 确认） | 用户选择先顺手修文档漂移再冻结；终点取这组提交里的最后一个引擎提交，写作/台账提交不算 |
-| 区间提交数 | 117（含 1 个 merge `a46432b`） | 300 文件、+87442/−2323 行；vendor/ufbx 占大头 |
-| 对外版本 | `v0.4.0`（2026-11-21 用户确认） | 程序内 `CMakeLists.txt`/`.raproject` 仍是 `0.2.0`，本次不改；文章头只写对外版本 |
-| 文章日期 | `2026-11-23`（用户确认的计划发布日） | 文件名前缀等于发布日；实际改期要同步改名与底稿 |
-| 时间分布 | 10-26:10、10-27:39、10-28:6、10-29:19、10-30:7、10-31:4、11-18:1、11-19:10、11-20:21 | 两个明显时间簇，叙事不能按 commit 顺序 |
+缺口：阴影 2×2 vs 4×4 同机位、GI probes 截图（桌面捕获受前台窗口干扰，已删）、相机运动与设置操作 GIF。2026-11-30 21:47 起按用户要求停止启动引擎，这些等引擎恢复后再采。
 
-区间里叠了三层工作，写正文时要分开：
 
-1. **10-26～10-31 补课期**：选中描边、面板职责、内容浏览器与 `.rasset`/GUID、Asset Details 与网格 Slot、诊断工具首版、相机/五灯/网格属性/控制台集成、渐进 DXR GI 与实时 GI 首版、README 重写、Cornell Box 示例。
-2. **11-18～11-19 后端期**：加载进度、原生 D3D12 主后端（RHI 契约 + D3D11 适配器 + D3D12 后端一次落地）、FXAA/TAA 与原生 D3D12 启动修复、4096²+4×4 PCF、原生 DXR（同 device/queue）、编辑器视口偏移修复。
-3. **11-19～11-20 GI 期**：实时 PT 降噪（相机/逐物体重投影、多尺度空间滤波）、SSGI、DDGI、ReSTIR，以及它们连着的三轮修复。
-
-## 2. 覆盖核对：117 个提交都有归属
+## 2. 覆盖核对
 
 四份审计的详细逐提交表：
 
@@ -94,7 +58,7 @@
 | [audit-devlog03-quality-tools](audit-devlog03-quality-tools.md) | AA、阴影、材质深度剔除、三角统计、诊断工具 | 约 597 行 |
 | [audit-devlog03-ui-assets](audit-devlog03-ui-assets.md) | UI/编辑器/资产，归成 5 组 + 一段话建议 | 约 27 行（简报） |
 
-四份审计合起来提到 108 个区间提交。剩下 **16 个**没有被任何专项展开，按提交内容归类如下（按标题与 diff stat 归类，未逐 diff 审核；它们都不单独成节）：
+171 个提交里，152 个进了七份审计的表格。19 个没展开：16 个是基线期间的仓库治理、文档、测试夹具、启动小修与示例资产（下面归类），另外 3 个是 `9aa4e87` 之后的材质/编辑器提交（`fb598fa`、`e7ae8a5`、`21f06ed`），归材质图小节一句话，不单独展开。
 
 | 类别 | 提交 | 一句话 |
 | --- | --- | --- |
@@ -109,31 +73,11 @@
 
 另外，DevLog02 已写过的内容不在本期重复：Docking 布局持久化、视口矩形、Alt 组复制与 Undo、实例 Details 与材质窗口草稿/Two-sided、资源 GC 与 Capture、加载页外观。本期只接「真实加载进度」和「Scene/Details 分工」。
 
-## 3. 模块提案
+## 3. 不展开的内容
 
-规范要求正文 = 协作方法 + 3～6 个技术模块，每模块 600～1000 字。按用户重点（GI、RHI、AA、硬件光追）给两套：
+模块见 §1 表；方案 B 不采用。
 
-### 方案 A（推荐，6 个技术模块）
-
-| # | 标题方向 | 核心内容 | 主要证据 |
-| --- | --- | --- | --- |
-| 0 | 这期怎么和 AI 一起做的 | M1–M5 分阶段、每阶段构建+GPU 测试+提交；先证明一条 D3D11 调用链再换 API；失败保留原画面；审计与实现分离 | 任务记录、角色/技能文件、失败日志 |
-| 1 | 把一帧写成声明，再让两种 API 跑同一份契约 | `RenderPipeline.h`（17 种 Pass、20 个资源位）+ `RenderFeatures.h`（请求/能力/有效三层、6 态）；RHI 契约（139 行、无 D3D 类型、无 Compute）；后端选择与回退只包设备创建 | Pass 声明源码、FeatureState 源码、诊断面板同一张表、后端启动矩阵 6 案例 |
-| 2 | 原生 D3D12 与原生 DXR：先换 API，再共享设备 | M2 用 13 张图逐字节一致证明 D3D11 真实执行；M3 原生 D3D12 不建 D3D11 device；M5 DXR 复用同一 device/queue；两个坑：FXAA 缓存交换链导致 resize 失败、DXR 合成写死 `(0,0)` 导致编辑器视口错位 | 启动四行日志、`native-d3d12-report.json`、视口偏移回归 18007→0/2 mismatch、13 图对照 |
-| 3 | 三档 GI：屏幕空间、probe、路径追踪 | PT（DXR，Progressive/Realtime）、SSGI（trace/composite 两 Pass，采样当前帧 direct-lit 副本）、DDGI（atlas + auto-fit + DXR 逐 probe / 软件光追 fallback）；debug view 11/12；请求≠生效与报告原因 | GI 三档同机位对比、debug 11/12 截图、atlas 尺寸/60 B/px 数字、Cornell 渐进收敛 |
-| 4 | 实时 GI 的质量层：降噪与 ReSTIR | 相机与逐物体重投影、多尺度 5×5、邻域 clamp；ReSTIR direct/indirect 历史 + 3×3 空间 reuse；为什么空间 reuse 只是平均、不是无偏 reservoir | 降噪 off/spatial/temporal 对比、ReSTIR vs Uniform、拖影说明、motion vector 复用 |
-| 5 | 抗锯齿与阴影：先修采样，别靠后处理 | AA：Off/FXAA/TAA、TAA 无逐物体 MV、五条回退规则（DXR GI 强制 FXAA 等）、起始权重；阴影：4096²+4×4 PCF（16 次比较、约 128 MiB、texel 7.3 mm）、十种接法、ZWrite Off 会让整帧硬件通道停用 | AA ROI MAE 23.33/15.78/7.38、Off/FXAA/TAA 同机位裁剪、2×2 vs 4×4 PCF 裁剪、GPU Pass 计时 |
-| 6 | 自己的帧检查器：先能测，再谈优化 | Profiler/Frame Inspector/Runtime/`.raframe` 离线包/三角统计；边界：不是 RenderDoc、无重放、GPU 时间不含 Present/独立 DXR；用它量 GI/AA/阴影的代价 | 工具 UI 截图、Pass 计时表、三角统计三个显示点 |
-
-### 方案 B（紧凑，5 个技术模块，未采用；保留作篇幅不足时的退路）
-
-2026-11-21 用户确认采用**方案 A**。下面是退路：
-
-模块 1+2 合成「RHI 与两种 API」，模块 5 保留（AA/阴影合节），模块 6 压成模块 2 的证据段，模块 4 并入模块 3。适合全文控制在 5000 字左右。取舍：DXR 视口错位和 TAA 回退这两个最有故事性的坑只能各留一段。
-
-### 其他变化（一段话，不单独成节）
-
-内容浏览器与资产身份（GUID/`.rasset`/Engine 内容只读挂载/导入与 Reimport/删除查引用）、Asset Details 与网格逐 Slot 材质、选中描边终态、Details/Scene 分工、Outliner 眼睛、浮动面板、底栏命令控制台、真实加载进度、Project Manager 居中、文档重写。边界：无纹理载荷/压缩/节点材质/父子层级，文件操作无 Undo，描边多选/缩放终态缺截图。
+内容浏览器与资产身份（GUID/`.rasset`/Engine 内容只读挂载/导入与 Reimport/删除查引用）、Asset Details 与网格逐 Slot 材质、选中描边终态、Details/Scene 分工、Outliner 眼睛、浮动面板、底栏命令控制台、真实加载进度、Project Manager 居中、文档重写，都并进「其他变化」一段话。材质图单独占第 6 节，底稿里「无节点材质」的旧边界作废；仍未做的是纹理载荷压缩、父子层级、文件操作 Undo、描边多选/缩放截图。
 
 ## 4. 每模块的事实与坑（写作时直接取）
 
@@ -196,18 +140,20 @@
 - 边界必须写：不是 RenderDoc，不能逐 Draw 重放；GPU 时间不含 Present/独立 DXR/UI；进程内存不是显存驻留；原生 D3D12 无 GPU 裁剪统计；F9 截图 ≠ 帧捕获。
 - 用法：用 GPU Pass 计时量 GI/AA/阴影代价；三角统计在同一 10M 场景读到 scene/input/postClip 全 10,000,024（10M 证据是 2×2/2048/hybrid 配置，不能外推 4096）。
 
-## 5. 证据现状与升 A 计划
+## 5. 证据现状与剩余重跑
 
-当前结论：**全部 B**。四份审计都只读；区间内的运行记录是“当时跑过”（A 期），`26aaf1f` 上没有 AA/阴影/GI 的自测日志；DXR 与视口偏移的最强证据只在仓库外临时目录，不能发布也不能当本轮证据。
+2026-11-30 在 `9aa4e87` 构建上跑过一轮：软件 GI、质量档、世界 GI、AA、DXR 渐进 GI、材质图、硬件光追、原生 D3D12，结果见 §1 与 `artifacts/devlog03/EVIDENCE-2026-11-30.md`。这些可以写「实测」。
 
-### 5.1 可复用的历史候选（B，可讲演进，不能写“现在能”）
+仍然只有 B 的部分：RHI 迁移的 13 张图对照、D3D12 双提交槽与常量的累计帧率、阴影 2×2 vs 4×4 的耗时、10M 三角形基准、原生 DXR 视口偏移的「修复前」截图。它们有的是历史构建，有的只在任务记录里，正文引用时要带上构建/commit，不能外推到当前 HEAD。
+
+### 5.1 历史候选（B，可讲演进）
 
 - `artifacts/rhi-before|after` + `rhi-image-comparison-final.json`：D3D11 RHI 迁移前后 13 张非 UI 图逐字节一致。
-- `artifacts/native12-*`：原生 D3D12 14 帧、不建 D3D11 device、validation 0；`native-d3d12-report.json`（不含 DXR）；跨 API 9 张图最多 2 像素单通道差 1。
-- `artifacts/native-dxr-aa/anti-aliasing.json`：DXR 阶段 AA 三后端；ROI MAE off 23.33 / FXAA 15.78 / TAA 7.38（192×144 夹具）。
-- `artifacts/backend-startup*`、`artifacts/native12-startup-matrix.log`：启动矩阵与四行启动报告（注意旧文案“native DXR not available yet”）。
+- `artifacts/native12-*`：原生 D3D12 14 帧、不建 D3D11 device、validation 0；跨 API 9 张图最多 2 像素单通道差 1。
+- `artifacts/backend-startup*`：启动矩阵与四行启动报告（旧文案「native DXR not available yet」）。
 - `artifacts/gi*`、`cornell-*`、`r8-performance`：渐进 GI 收敛误差 0.07238/0.01262/0.00557（1/16/64 vs 256）、颜色互染 ROI、10M 三角形 hybrid DXR 计时（中位 15.46 ms，2×2/2048 配置）。
-- `docs/images/`：`gi-compare.png`、`hrt-compare.png`、`pathtracing-cornell.png`、`shadow-pcf-compare.png`、`shadows-compare.png`、`diagnostics-pipeline.png` 等公开文档图，可作候选，但参数/构建要按实际 caption 写，必要时重拍。
+- `docs/images/`：`gi-compare.png`、`hrt-compare.png`、`pathtracing-cornell.png`、`shadow-pcf-compare.png`、`shadows-compare.png`、`diagnostics-pipeline.png`。公开文档图可以直接用，但 caption 要按实际参数写。
+
 
 ### 5.2 必须在 DevLog03 终点重跑（P0 → P2）
 
@@ -287,27 +233,30 @@
 
 修完后跑一次公开文档链接/关键词检查：`2048`、`8×8`、`九种`、`无运动重投影`、`只有 Disabled` 应不再出现在旧语境里。
 
-## 8. 已确认决定与剩余待办
+## 8. 决定与剩余待办
 
-2026-11-21 用户确认：
+已定：
 
-1. **终点**：GI 修复提交后，先补一组公开文档漂移修复，再把最后一个引擎提交冻结为终点，并打 `DevLog03` 标签。
-2. **版本**：对外写 `v0.4.0`；程序内 `0.2.0` 本次不动。
-3. **日期**：计划发布日 `2026-11-23`，文章文件名用同一日期。
-4. **模块**：方案 A（6 个技术节），诊断工具保留独立一节。
+1. **版本**：对外 `v0.4.0`；程序内 `0.2.0` 不动。
+2. **模块**：6 个技术节。
+3. **档位**：GIF 单文件 ≤ 4,000,000 字节。
+4. **预览**：已发在个人站 <https://captainrex0428.github.io/blog/restarengine-devlog-03/>（站点提交 `a676038`，Actions 部署成功）。预览页含 14 张截图、1 条 GIF 和实测数字，开头标明是预览稿。
 
-剩余待办：
+待定／待办：
 
-1. 文章短主题（`重启 RestArtEngine DevLog 03｜<短主题>`）；建议「渲染管线：RHI、硬件光追与实时 GI」，可中英混排时统一一种。
-2. 按 §7.1 修完文档漂移并把修复提交计入区间终点。
-3. 终点确定后按 §5.2 重跑证据，再按 §6 采集媒体。
-4. 发布后回填底稿（链接、实际日期、终点 commit、标签）并确认 GIF 完整播放与知乎/手机预览。
+1. 文章短主题（`重启 RestArtEngine DevLog 03｜<短主题>`）；建议「渲染管线：RHI、硬件光追与实时 GI」。
+2. 发布日。原定 2026-11-23 已过，等正文定稿再定日期和文件名。
+3. 终点：当前 `21f06ed`，工作区还有构建助手改动；冻结时打 `DevLog03` 标签。
+4. 按 §7.1 修公开文档漂移。
+5. 引擎恢复后补：阴影同机位、GI probes、相机运动与设置操作 GIF；材质编辑器截图随 3 个新提交重拍。
+6. 发布后回填底稿并做知乎／手机预览。
 
 ## 9. 风险
 
-- 工作区 volatile：GI 修复+probe 可视化+instanced draw 正在改，审计期间 `tests/RhiInspectionTests.cpp` 也被并发改。重跑与截图必须等工作区干净且 HEAD=终点；期间不要在工作区做“临时还原旧代码”的对比（用一次性副本）。
-- 全部证据 B：正文若现在写，只能写“代码里有、当时验证过”；“现在能”要等重跑。重跑前不要动 Sandbox 用户资产，用隔离工程副本。
-- 叙事风险：117 个提交按时间讲会变 changelog，必须按模块合并；10-27 的 39 个资产/编辑器提交和 11-20 的 21 个 GI 修复提交都要压缩。
-- 文档漂移会被熟悉 UE/DXR 的读者抓住；尤其 2048²→4096² 和 GI 枚举两处。
-- 仓库外临时日志（11-19 的 DXR stdout/err）不能入库、不能截图进正文；要证据就重跑落盘。
+- 2026-11-30 21:47 起停止启动引擎（用户要求）。之前的多次启动干扰了前台，留下了未命名场景和加载窗尺寸的问题；后续截图必须等引擎状态确认后再做，不能边跑边改工作区。
+- 证据分两层：`9aa4e87` 构建上实测的可以直接写；历史构建、任务记录里的数字要带 commit 和配置，不能外推。
+- 171 个提交按时间讲会变 changelog，必须按模块合并；10-27 的 39 个资产/编辑器提交和 11-20 的 21 个 GI 修复提交都要压缩。
+- 文档漂移会被熟悉 UE/DXR 的读者抓住，尤其 2048²→4096² 和 GI 枚举两处。
+- 仓库外临时日志（11-19 的 DXR stdout/err）不能入库，也不能截图进正文。
 - 10M 三角形、4096 阴影、ReSTIR 三组数字来自不同配置，不能拼成一句话。
+- 材质图界面在 `9aa4e87` 之后又改了（输入声明、HLSL 提示），现有截图只能标为旧构建。

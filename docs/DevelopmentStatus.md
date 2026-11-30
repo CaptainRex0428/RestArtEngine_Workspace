@@ -1,4 +1,27 @@
-## 构建加速调研与 UBA-lite 提案（2026-11-30）
+## DevLog03 预览上线与证据（2026-11-30，补充模型）
+
+区间 `4193f55..21f06ed`，171 个提交。个人站已发预览页：<https://captainrex0428.github.io/blog/restarengine-devlog-03/>（站点提交 `a676038`，GitHub Actions 部署成功）。页面含 14 张截图与 1 条启动编译 GIF。
+
+- 审计：[GI 质量轮](audit-devlog03-gi-quality.md)、[材质图](audit-devlog03-material-graph.md)、[基建](audit-devlog03-infra.md)，加上 11-20 的四份基线审计；写作底稿 [DevelopmentChanges-DevLog03.md](DevelopmentChanges-DevLog03.md)。
+- 规范 v1.15／v1.16：GIF 上限 4,000,000 字节；新增「不写过程陈述式标题和开头」的禁例（「现在到哪一步」「本轮完成了」「结论：」「以上就是」），同步到 devlog skill。
+- 实测（`9aa4e87` 构建，`build/fastbuild-debug/RestArtEngine.exe`，SHA256 `36F59478…2FA6CD`，Debug/validation，RTX 5060）：软件 GI 序列 DDGI 2.34 ms / SSGI 2.64 ms 中位 GPU 帧；质量档 SSGI 1.33/1.76/3.70 ms、DDGI 0.58/0.59/0.87 ms；世界 GI 命中 4721/4721、941/941、误中 0，稳态 0.078 ms；AA ROI MAE Off 23.33 / FXAA 15.78 / TAA 5.37，8 项 PASS；DXR 渐进 GI 20 项 PASS、1117 dispatches；材质图 2 项 PASS；硬件光追 15 项 PASS、223 dispatches；原生 D3D12 DXR 8 项 PASS、validation 0。记录见 `artifacts/devlog03/EVIDENCE-2026-11-30.md`。
+- 媒体 15 个（`artifacts/devlog03/media/`，来源和字节见 `MEDIA-manifest.md`）：GI 关/DDGI/SSGI、SSGI/DDGI 间接光、SSR 反射、世界 GI 设置、AA 三模式与 1281×721 裁剪、材质图、原生 DXR 实时 GI 与预览、后端设置、加载页、启动 GIF（2,177,720 B）。
+- 2026-11-30 21:47 起按用户要求停止启动引擎。缺口：阴影 2×2 vs 4×4、GI probes、操作 GIF（方法切换／强度滑块／相机运动）；材质图截图要按 `9aa4e87` 之后的输入声明与 HLSL 提示重拍。
+- 定稿前：确认发布日与短主题、补拍缺口、修公开文档漂移、冻结终点并打 `DevLog03` 标签。
+
+
+## 构建助手 FASTBuild 后端（2026-11-30）
+
+可选本地对象缓存与 worker 分发入口已接入。完整 Debug 引擎 67 次缓存命中，12 路 FASTBuild 强制重建从冷缓存 24.314 秒到热缓存 5.160 秒。已验证依赖变化、编译错误、无可用节点的本机完成，以及由新后端构建的 CTest 31/31。双机实测待有 worker 时进行。[v2 证据](tasks/2026-11-30-build-assistant/v2.md)
+
+## 本机构建助手第一版（2026-11-30）
+
+用户确认先交付小版本后，已实现 `scripts/Build.ps1`：Premake/CMake 统一入口、生成缓存、日志与 JSON 耗时、退出码和同仓库构建锁；CMake VS 默认 `/MP`，Premake DXC 改为缓存发现和增量复制。
+
+- 验证：CMake Debug 重建、Premake Debug/Release 构建通过，CTest 31/31，PowerShell 5.1/7 基础测试与 DXC 独立夹具通过。Premake no-op 本轮 2.641 s；未以历史不同设置计算加速比。
+- 引擎改动尚未提交，保留其他任务资产修改；缓存、远程节点与可视化未接入。详情：[任务](tasks/2026-11-30-build-assistant/README.md)、[v1](tasks/2026-11-30-build-assistant/v1.md)。
+
+## 构建加速调研与 UBA-lite 提案（2026-11-30，历史试点）
 
 用户提出"能不能给引擎编译做一个像 UBA（Unreal Build Accelerator）那样的联编/分布式编译工具"。本轮只做调研、实验与提案，未进入实现；引擎仅留未提交的实验补丁（默认关闭）。
 
