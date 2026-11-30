@@ -4,4 +4,5 @@
 
 - [v1 资产、渲染与编辑器](v1.md)
 - [v2 双后端集成验收](v2.md)
+- [v3 材质参数提示、示例和 HLSL 着色](v3.md)
 - [讨论记录](../../conversations/2026-11-30-material-graph.md)与[验收经验](../../experience/MaterialGraph.md)
