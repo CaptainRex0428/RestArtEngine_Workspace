@@ -1,5 +1,7 @@
 # Cornell Box 左侧球体上的局部暗点
 
+后续修复及同机位 GPU 回归见 [v16 屏幕探针 DDGI 球底暗点](../tasks/2026-11-23-gi-review/v16.md)。
+
 用户提供球面裁剪和整窗截图。整窗显示 DX11、Deferred、Lit、DDGI，以已有 Cornell Box 软件 GI 同机位输出进行通道对照，保留同时进行的屏幕采集。
 
 在 `artifacts/devlog03/raw/sw-gi-d3d11` 的 1281×721 参考帧中，左球下部有局部暗点。以 (493,421) 为例，8 位显示图的灰度与周围 13×13 窗口中值分别为：DDGI 漫反射第 1 帧 53/77，第 64 帧 54/78；DDGI Lit 第 64 帧 62/80；SSGI 漫反射 90/90，法线显示 87/87。该自测采集漫反射时已经关闭间接镜面。分通道图位于引擎忽略目录 `artifacts/ddgi-sphere-spot/channels.png`。
