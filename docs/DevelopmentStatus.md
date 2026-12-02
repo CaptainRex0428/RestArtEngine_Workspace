@@ -1,6 +1,8 @@
 ## DevLog03 预览上线与证据（2026-12-02 更新）
 
-区间 `4193f55..21f06ed`，171 个提交。个人站预览页：<https://captainrex0428.github.io/blog/restarengine-devlog-03/>（站点提交 `15bdc74`，首次上线 `a676038`，Actions 部署成功）。页面含 15 张截图和 3 条 GIF。
+区间 `4193f55..21f06ed`，171 个提交。个人站预览页：<https://captainrex0428.github.io/blog/restarengine-devlog-03/>（站点提交 `625136b`，首次上线 `a676038`，Actions 部署成功）。页面含 15 张截图和 3 条 GIF。
+
+- 2026-12-02 按用户反馈改写预览正文：口号式小节标题改成技术问题式标题（如「渲染管线抽象：从顺序调用到声明式帧」），段落补充背景、判断依据和取舍，删掉短促断言式过渡；图片、GIF 和实测数字不变。写作规范升 v1.17，新增对应禁例并同步 devlog skill。
 
 - 审计：[GI 质量轮](audit-devlog03-gi-quality.md)、[材质图](audit-devlog03-material-graph.md)、[基建](audit-devlog03-infra.md)，加上 11-20 的四份基线审计；写作底稿 [DevelopmentChanges-DevLog03.md](DevelopmentChanges-DevLog03.md)。
 - 规范 v1.15／v1.16：GIF 上限 4,000,000 字节；新增「不写过程陈述式标题和开头」的禁例（「现在到哪一步」「本轮完成了」「结论：」「以上就是」），同步到 devlog skill。
