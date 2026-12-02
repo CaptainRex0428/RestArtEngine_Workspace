@@ -47,22 +47,22 @@ https://captainrex0428.github.io/blog/restarengine-devlog-03/
 | 起点 | `4193f55`（DevLog02 正文头写的终点；上一期标签 `cc68a1b` 多两次文档提交，不算引擎进展） |
 | 候选终点 | `21f06ed`（2026-11-30）；工作区还有构建助手改动未提交，冻结时再取最后一个引擎提交 |
 | 版本 | 对外 `v0.4.0`；程序内仍 `0.2.0` |
-| 验证 | 2026-11-30 在 `9aa4e87` 构建上跑过软件 GI、质量档、世界 GI、AA、DXR 渐进 GI、材质图、硬件光追、原生 D3D12；预览页构建和部署成功 |
+| 验证 | 2026-11-30 在 `9aa4e87` 构建上跑过软件 GI、质量档、世界 GI、AA、DXR 渐进 GI、材质图、硬件光追、原生 D3D12；2026-12-02 录制相机轨道和曝光滑块两条操作 GIF；预览页两次部署成功 |
 | 主线 | 一帧从顺序代码变成声明 + RHI 契约，同一份契约跑 D3D11、混合 DXR、原生 D3D12；GI 扩到五种方法并做质量轮；FXAA/TAA、4096² 阴影、材质图 |
 | 主要小节 | 6 节：协作 / RHI 与声明式管线 / 原生 D3D12+DXR / GI 五档与回退 / GI 质量轮 / AA+阴影 / 材质图+其他变化 |
-| 边界 | 证据分 A（本轮实测）与 B（历史构建），正文按层标注；GIF 每个 ≤ 4,000,000 字节；引擎 2026-11-30 21:47 起停止启动 |
+| 边界 | 证据分 A（本轮实测）与 B（历史构建），正文按层标注；GIF 每个 ≤ 4,000,000 字节；引擎启动会抢前台，2026-11-30 与 12-02 两次被锁屏打断 |
 
 ### 预览与媒体
 
-- 预览页：`https://captainrex0428.github.io/blog/restarengine-devlog-03/`；站点提交 `a676038`，GitHub Actions 部署成功。
-- 媒体 15 个（14 PNG + 1 GIF），暂存 `artifacts/devlog03/media/`，逐文件来源和字节见 `MEDIA-manifest.md`；预览页副本在站点 `src/content/blog/restarengine-devlog-03/`。
-- GIF `15-shader-loading.gif`：716×402、18.01 s、144 帧、2,177,720 字节（≤4 MB）。
+- 预览页：`https://captainrex0428.github.io/blog/restarengine-devlog-03/`；站点提交 `15bdc74`（首次上线 `a676038`），GitHub Actions 部署成功。
+- 媒体 18 个（15 PNG + 3 GIF），暂存 `artifacts/devlog03/media/`，逐文件来源和字节见 `MEDIA-manifest.md`；预览页副本在站点 `src/content/blog/restarengine-devlog-03/`。
+- GIF：`15-shader-loading.gif` 716×402、18.01 s、144 帧、2,177,720 B；`16-orbit.gif` 1000×422、5.41 s、65 帧、2,992,383 B；`17-exposure.gif` 1000×372、5.58 s、67 帧、2,337,312 B。三条都 ≤4,000,000 字节。
 - 审计与证据：[GI 质量轮](audit-devlog03-gi-quality.md)、[材质图](audit-devlog03-material-graph.md)、[基建](audit-devlog03-infra.md)、[写作底稿](DevelopmentChanges-DevLog03.md)、`artifacts/devlog03/EVIDENCE-2026-11-30.md`。
 
 ### 定稿前
 
 1. 确认发布日和文章短主题；正文按 6 节写完，替换预览页。
-2. 引擎恢复后补：阴影 2×2 vs 4×4 同机位、GI probes 截图、操作 GIF（GI 方法切换／间接光强度滑块／相机运动）；材质图截图按 3 个新提交重拍。
+2. 还缺：阴影 2×2 vs 4×4 同机位、GI probes 截图、GI 方法切换 GIF；材质图截图按 `9aa4e87` 之后的输入声明与 HLSL 提示重拍。
 3. 修公开文档漂移（2048²→4096²、PCF 覆盖口径、`GlobalIllumination.md` 末尾枚举、`HardwareRayTracing.md` 旧说法、Cornell README 参数）。
 4. 冻结终点、打 `DevLog03` 标签、回填底稿。
 5. 不重复 DevLog01/02 已写内容：Docking、Alt 复制/Undo、实例 Details 与材质草稿、GC/Capture、加载页外观、阴影方案总览。

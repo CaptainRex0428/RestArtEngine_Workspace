@@ -42,9 +42,9 @@
 - E9 原生 D3D12（DXR）：8 项 PASS，validation 0；原生 DXR 硬件预览 + Realtime GI（4/8 samples、per-object motion、temporal+spatial denoiser），不建 D3D11 device；1440×900 原生 DXR 实时 GI 截图。
 - E10 启动 Shader 编译进度：真实连续窗口录制，编码 GIF 716×402、18 s、**2,177,720 B**（≤4,000,000 B）。
 
-媒体暂存 `artifacts/devlog03/media/`：GI 关/DDGI/SSGI 同机位、SSGI/DDGI 间接光、SSR 反射、软件世界 GI 设置、AA 三模式与全分辨率裁剪、材质图编辑器、原生 DXR 实时 GI 与硬件预览、后端设置、加载页静帧、启动编译 GIF。逐文件来源与字节见 `MEDIA-manifest.md`。
+媒体 18 个暂存 `artifacts/devlog03/media/`（15 PNG + 3 GIF）：GI 关/DDGI/SSGI 同机位、SSGI/DDGI 间接光、SSR 反射、软件世界 GI 设置、AA 三模式与 1281×721 裁剪、材质图编辑器、原生 DXR 实时 GI 与硬件预览、后端设置、加载页静帧、编辑器全貌；GIF 为启动编译（18.0 s，2,177,720 B）、相机轨道（5.4 s，2,992,383 B）、曝光滑块（5.6 s，2,337,312 B）。逐文件来源与字节见 `MEDIA-manifest.md`。
 
-缺口：阴影 2×2 vs 4×4 同机位、GI probes 截图（桌面捕获受前台窗口干扰，已删）、相机运动与设置操作 GIF。2026-11-30 21:47 起按用户要求停止启动引擎，这些等引擎恢复后再采。
+缺口：阴影 2×2 vs 4×4 同机位、GI probes 视图、GI 方法切换 GIF；材质图界面在 `9aa4e87` 之后又改过，已发的材质图截图只能标旧构建。2026-12-02 录完两条操作 GIF 后已关闭引擎，剩余项等正文定稿前再补。
 
 
 ## 2. 覆盖核对
@@ -240,7 +240,7 @@
 1. **版本**：对外 `v0.4.0`；程序内 `0.2.0` 不动。
 2. **模块**：6 个技术节。
 3. **档位**：GIF 单文件 ≤ 4,000,000 字节。
-4. **预览**：已发在个人站 <https://captainrex0428.github.io/blog/restarengine-devlog-03/>（站点提交 `a676038`，Actions 部署成功）。预览页含 14 张截图、1 条 GIF 和实测数字，开头标明是预览稿。
+4. **预览**：已发在个人站 <https://captainrex0428.github.io/blog/restarengine-devlog-03/>（站点提交 `15bdc74`，首次上线 `a676038`，Actions 部署成功）。预览页含 15 张截图和 3 条 GIF。
 
 待定／待办：
 
