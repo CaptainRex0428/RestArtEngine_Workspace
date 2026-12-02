@@ -1,13 +1,13 @@
 ## DevLog03 预览上线与证据（2026-12-02 更新）
 
-区间 `4193f55..21f06ed`，171 个提交。个人站预览页：<https://captainrex0428.github.io/blog/restarengine-devlog-03/>（站点提交 `df762ff`，首次上线 `a676038`，Actions 部署成功）。页面含 15 张截图和 3 条 GIF。
+区间 `4193f55..21f06ed`，171 个提交。个人站预览页：<https://captainrex0428.github.io/blog/restarengine-devlog-03/>（站点提交 `648b4a9`，首次上线 `a676038`，Actions 部署成功）。页面含 17 张截图和 3 条 GIF。
 
 - 2026-12-02 按用户反馈改写预览正文：口号式小节标题改成技术问题式标题（如「渲染管线抽象：从顺序调用到声明式帧」），段落补充背景、判断依据和取舍，删掉短促断言式过渡；图片、GIF 和实测数字不变。写作规范升 v1.17，新增对应禁例并同步 devlog skill。随后把硬件光追从 D3D12 小节拆出，单独成节，讲 DXR 能力门槛、BLAS/TLAS、三种输出、合成偏移、资源状态与 60 B/px 开销。
 
 - 审计：[GI 质量轮](audit-devlog03-gi-quality.md)、[材质图](audit-devlog03-material-graph.md)、[基建](audit-devlog03-infra.md)，加上 11-20 的四份基线审计；写作底稿 [DevelopmentChanges-DevLog03.md](DevelopmentChanges-DevLog03.md)。
 - 规范 v1.15／v1.16：GIF 上限 4,000,000 字节；新增「不写过程陈述式标题和开头」的禁例（「现在到哪一步」「本轮完成了」「结论：」「以上就是」），同步到 devlog skill。
 - 实测（`9aa4e87` 构建，`build/fastbuild-debug/RestArtEngine.exe`，SHA256 `36F59478…2FA6CD`，Debug/validation，RTX 5060）：软件 GI 序列 DDGI 2.34 ms / SSGI 2.64 ms 中位 GPU 帧；质量档 SSGI 1.33/1.76/3.70 ms、DDGI 0.58/0.59/0.87 ms；世界 GI 命中 4721/4721、941/941、误中 0，稳态 0.078 ms；AA ROI MAE Off 23.33 / FXAA 15.78 / TAA 5.37，8 项 PASS；DXR 渐进 GI 20 项 PASS、1117 dispatches；材质图 2 项 PASS；硬件光追 15 项 PASS、223 dispatches；原生 D3D12 DXR 8 项 PASS、validation 0。记录见 `artifacts/devlog03/EVIDENCE-2026-11-30.md`。
-- 媒体 18 个（15 PNG + 3 GIF，`artifacts/devlog03/media/`，来源和字节见 `MEDIA-manifest.md`）：GI 关/DDGI/SSGI、SSGI/DDGI 间接光、SSR 反射、世界 GI 设置、AA 三模式与 1281×721 裁剪、材质图、原生 DXR 实时 GI 与预览、后端设置、加载页、编辑器全貌；GIF 为启动编译（2,177,720 B）、相机轨道（2,992,383 B）、曝光滑块（2,337,312 B），均 ≤4 MB。
+- 媒体 20 个（17 PNG + 3 GIF，`artifacts/devlog03/media/`，来源和字节见 `MEDIA-manifest.md`）：GI 关/DDGI/SSGI、SSGI/DDGI 间接光、SSR 反射、世界 GI 设置、AA 三模式与 1281×721 裁剪、材质图、原生 DXR 实时 GI 与预览、后端设置、加载页、编辑器全貌，以及 19/20 两张 DXR 反射开关对照（GI 关闭、同一机位）；GIF 为启动编译（2,177,720 B）、相机轨道（2,992,383 B）、曝光滑块（2,337,312 B），均 ≤4 MB。
 - 2026-12-02 重新开引擎录制：相机轨道和曝光滑块两条 GIF 完成并上线；录制时引擎窗口置顶，录完恢复焦点、关闭进程。
 - 缺口：阴影 2×2 vs 4×4 同机位、GI probes 截图、GI 方法切换 GIF；材质图截图要按 `9aa4e87` 之后的输入声明与 HLSL 提示重拍。
 

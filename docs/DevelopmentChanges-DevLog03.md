@@ -42,7 +42,7 @@
 - E9 原生 D3D12（DXR）：8 项 PASS，validation 0；原生 DXR 硬件预览 + Realtime GI（4/8 samples、per-object motion、temporal+spatial denoiser），不建 D3D11 device；1440×900 原生 DXR 实时 GI 截图。
 - E10 启动 Shader 编译进度：真实连续窗口录制，编码 GIF 716×402、18 s、**2,177,720 B**（≤4,000,000 B）。
 
-媒体 18 个暂存 `artifacts/devlog03/media/`（15 PNG + 3 GIF）：GI 关/DDGI/SSGI 同机位、SSGI/DDGI 间接光、SSR 反射、软件世界 GI 设置、AA 三模式与 1281×721 裁剪、材质图编辑器、原生 DXR 实时 GI 与硬件预览、后端设置、加载页静帧、编辑器全貌；GIF 为启动编译（18.0 s，2,177,720 B）、相机轨道（5.4 s，2,992,383 B）、曝光滑块（5.6 s，2,337,312 B）。逐文件来源与字节见 `MEDIA-manifest.md`。
+媒体 20 个暂存 `artifacts/devlog03/media/`（17 PNG + 3 GIF）：GI 关/DDGI/SSGI 同机位、SSGI/DDGI 间接光、SSR 反射、软件世界 GI 设置、AA 三模式与 1281×721 裁剪、材质图编辑器、原生 DXR 实时 GI 与硬件预览、DXR 反射开关对照、后端设置、加载页静帧、编辑器全貌；GIF 为启动编译（18.0 s，2,177,720 B）、相机轨道（5.4 s，2,992,383 B）、曝光滑块（5.6 s，2,337,312 B）。逐文件来源与字节见 `MEDIA-manifest.md`。
 
 缺口：阴影 2×2 vs 4×4 同机位、GI probes 视图、GI 方法切换 GIF；材质图界面在 `9aa4e87` 之后又改过，已发的材质图截图只能标旧构建。2026-12-02 录完两条操作 GIF 后已关闭引擎，剩余项等正文定稿前再补。
 
