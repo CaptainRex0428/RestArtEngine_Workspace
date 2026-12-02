@@ -21,8 +21,8 @@
 | # | 标题方向 | 内容 | 主要证据 |
 | --- | --- | --- | --- |
 | 0 | 阶段目标与协作方式 | 分阶段、先证明一条链再换 API、失败保留、独立验收；这一阶段额外补了「先跑起来再写」 | 任务记录、真实失败日志 |
-| 1 | 渲染管线抽象：从顺序调用到声明式帧 | Pass 声明 17 种、FeatureState 六态、后端选择/回退只包设备创建 | Pass/Feature 源码、启动四行、后端矩阵 |
-| 2 | 原生 D3D12 与原生 DXR | 共享 device/queue、视口偏移、资源状态；D3D12 双提交槽与常量分块 | 1440×900 编辑器截图、`dxrViewport` 报告、帧率累计数字 |
+| 1 | 渲染管线抽象与双后端 | Pass 声明 17 种、FeatureState 六态、RHI 契约、后端选择/回退、原生 D3D12 提交槽与常量分块 | Pass/Feature 源码、启动四行、后端矩阵、帧率累计读数 |
+| 2 | 硬件光追：从硬件预览到渐进路径追踪 | DXR 能力门槛、BLAS/TLAS、内联 RayQuery、三种输出（预览/Progressive/Realtime）、合成偏移与资源状态、60 B/px 开销 | 原生 DXR 8 项 PASS、PT 20 项/1117 dispatch、硬件套件 15 项/223 dispatch |
 | 3 | GI 五档与回退 | PT/SSGI/DDGI/软件世界 GI；反射 DXR→SSR→体素三层回退；质量档 Low/Medium/High/Custom；debug 11/12 + EV | Cornell 同机位：关 / DDGI / SSGI；世界 GI 面板；质量档官方数字 |
 | 4 | GI 稳定性：时域、空间与资源生命周期 | 时域稳定（分表面重投影、历史窗口）、噪声/弧带/黑斑定位、能量上限、镜面精度、验收门槛 | 时间极差 P95 12.43→0.77 等；三后端 validation 0；GPU Pass 时间 |
 | 5 | 抗锯齿与阴影 | FXAA/TAA（无物体 MV、DXR 图像强制 FXAA）、4096²+4×4 PCF、材质深度门控 | AA 自测 MAE、AA 三模式夹具图、TAA resolve/present 0.009/0.023 ms |
