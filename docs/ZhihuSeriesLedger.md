@@ -55,7 +55,7 @@ https://captainrex0428.github.io/blog/restarengine-devlog-03/
 ### 预览与媒体
 
 - 预览页：`https://captainrex0428.github.io/blog/restarengine-devlog-03/`；站点提交 `15bdc74`（首次上线 `a676038`），GitHub Actions 部署成功。
-- 媒体 20 个（17 PNG + 3 GIF），暂存 `artifacts/devlog03/media/`，逐文件来源和字节见 `MEDIA-manifest.md`；其中 19/20 是硬件光追反射开关的对照图（GI 关闭，只切 DXR 反射，2064×1158）。预览页副本在站点 `src/content/blog/restarengine-devlog-03/`。
+- 媒体 23 个（17 PNG + 3 JPG + 3 GIF），暂存 `artifacts/devlog03/media/`，逐文件来源和字节见 `MEDIA-manifest.md`；其中 19/20 是硬件光追反射开关的对照图（GI 关闭，只切 DXR 反射），21–23 是 Path tracing Progressive 在 1/16/1024 spp 下的收敛图。预览页副本在站点 `src/content/blog/restarengine-devlog-03/`。
 - GIF：`15-shader-loading.gif` 716×402、18.01 s、144 帧、2,177,720 B；`16-orbit.gif` 1000×422、5.41 s、65 帧、2,992,383 B；`17-exposure.gif` 1000×372、5.58 s、67 帧、2,337,312 B。三条都 ≤4,000,000 字节。
 - 审计与证据：[GI 质量轮](audit-devlog03-gi-quality.md)、[材质图](audit-devlog03-material-graph.md)、[基建](audit-devlog03-infra.md)、[写作底稿](DevelopmentChanges-DevLog03.md)、`artifacts/devlog03/EVIDENCE-2026-11-30.md`。
 
