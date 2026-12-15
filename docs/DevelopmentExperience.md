@@ -4,13 +4,13 @@ Codex 与 DeepSeek 共用此索引，任务开始按问题查阅，收尾按 [�
 
 | 主题 | 经验入口 | 使用时机 |
 | --- | --- | --- |
-| 材质图、逐材质 HLSL 与贴图 | [MaterialGraph.md](experience/MaterialGraph.md) | 验证独立着色程序、颜色空间、UV、编译失败恢复与保存重开 |
+| 材质图、逐材质 HLSL 与贴图 | [MaterialGraph.md](experience/MaterialGraph.md) | 独立程序、颜色空间、UV、射线次级命中、槽覆盖、贴图更新和编译失败恢复 |
 | Rider 与 Windows C++ 工具链 | [RiderMsBuild.md](experience/RiderMsBuild.md) | MSB4019、实际 MSBuild 实例、个人覆盖层、开源项目的干净检出构建 |
-| 实时 GI 颜色传递与预算 | [RealtimeGiVerification.md](experience/RealtimeGiVerification.md) | 接收面掩模、signed SH、显示域、光栅与 DXR 计时边界 |
-| 原生帧检查、离线资源与程序诊断 | [NativeDiagnostics.md](experience/NativeDiagnostics.md) | Draw时固定常量、异步原FrameID、深度整层copy、UI安全退役、候选事务、JSON容量压力与计时/内存口径 |
+| 实时 GI 颜色传递与预算 | [RealtimeGiVerification.md](experience/RealtimeGiVerification.md) | 接收区、球谐、屏边与遮挡、低采样重建、粗糙金属和分阶段 GPU 计时 |
+| 原生帧检查、离线资源与程序诊断 | [NativeDiagnostics.md](experience/NativeDiagnostics.md) | 资源读写版本、现场绑定、冻结常量、异步帧号、深度分层、旧包与损坏恢复、计时和内存口径 |
 | 引擎与工程加载反馈 | [LoadingProgress.md](experience/LoadingProgress.md) | 可选观察者、真实资源计数、初始化回调安全、进度完成语义与实际加载页 |
-| 实际RHI切片、附件与生命周期 | [RhiMigration.md](experience/RhiMigration.md) | 真实执行／像素等价、逐Draw常量、附件加载、候选发布、DX12多队列UI与最小化退役、native边界和失败恢复 |
-| 后端选择、严格模式与混合光追 | [BackendSelection.md](experience/BackendSelection.md) | 区分主模式／Feature、初始化门控、请求与实际状态、编辑依赖／重启状态、CLI覆盖、旧字段兼容与真实GPU验证 |
+| RHI、附件与生命周期 | [RhiMigration.md](experience/RhiMigration.md) | 跨端像素与着色器绑定、真实读回、逐 Draw 常量、附件加载、候选发布、DX12 多队列 UI 与最小化退役、失败恢复 |
+| 后端选择、严格模式与混合光追 | [BackendSelection.md](experience/BackendSelection.md) | 主后端与特性、反向编辑、禁用说明、保存重启、命令行覆盖、旧请求兼容与真实派发 |
 | Pass/Graph/RHI与帧捕获演进 | [概念澄清](learning/PassGraphRhiRelationship.md)、[Inspector提案](design/FrameInspectorEvolution.md)、[RenderDoc工具边界](conversations/2026-11-18-renderdoc-tool-boundary.md) | 区分逻辑阶段/资源依赖/后端命令，理解DX11-DXR互操作、外部抓帧、自研快照与回放边界 |
 | 相机、投影与多视图 | [Camera.md](experience/Camera.md) | 统一矩阵/射线、正交与固定画幅、Camera Actor保存与手势事务、工具预览历史隔离 |
 | 多材质Slot、UV与来源身份 | [MeshAttributes.md](experience/MeshAttributes.md) | 导入面材质、UV接缝、重导入/场景绑定、可选属性缓存和详情可见性 |
@@ -25,8 +25,8 @@ Codex 与 DeepSeek 共用此索引，任务开始按问题查阅，收尾按 [�
 | 渲染架构学习（RHI/PSO/G-Buffer/CBuffer） | [RenderingArchitecture.md](learning/RenderingArchitecture.md) | 理解 RHI 边界、Pass 图与资源流、延迟渲染、常量打包与源码阅读路线 |
 | 材质模板与 Shader 编写方案 | [MaterialTemplateSystem.md](design/MaterialTemplateSystem.md) | 材质参数 Schema、模板 API、代码生成/变体缓存与 RHI 职责划分 |
 | 讨论记录与学习沉淀 | [_TEMPLATE.md](conversations/_TEMPLATE.md)、[AgentEntry](AgentEntry.md#讨论与学习记录必须) | 每次讨论后落盘到 learning／conversations／design／experience，更新索引并推送协作库 |
-| 抗锯齿与交换链借用 | [AntiAliasing.md](experience/AntiAliasing.md) | Off/FXAA/TAA 配置与回退、D3D12 resize 前释放交换链引用与 UI 借用 |
-| 阴影过滤与抗锯齿 | [ShadowFiltering.md](experience/ShadowFiltering.md) | 阴影图 texel 密度、4×4 PCF 固定核、默认质量/开销取舍与对照验证 |
+| 抗锯齿与交换链借用 | [AntiAliasing.md](experience/AntiAliasing.md) | 光追下的 AA 实际路径、曲面暗部与轮廓、D3D12 resize 前释放交换链引用与 UI 借用 |
+| 阴影过滤与抗锯齿 | [ShadowFiltering.md](experience/ShadowFiltering.md) | 阴影图密度、PCF 固定核、资源重建同帧对照、着色器编译与执行成本 |
 | 原生 D3D12 DXR | [NativeDxr.md](experience/NativeDxr.md)、[讨论](conversations/2026-11-19-native-d3d12-dxr.md) | 共用光栅 Device5/queue、普通 UAV 输出、RHI import/copy、样本状态与 DXR 资源状态解耦 |
 | 资产详情、Slot 材质与环绕预览 | [AssetDetails.md](experience/AssetDetails.md) | 网格默认材质声明、容器保存/缩略图保留、刷新后指针失效、固定中心环绕相机与输入自测 |
 | 渲染预览与 GPU 取证 | [渲染技能](../../.agents/skills/restarengine-rendering/SKILL.md) | 离屏目标、独立窗口像素、热编译、GPU 资源生命周期 |

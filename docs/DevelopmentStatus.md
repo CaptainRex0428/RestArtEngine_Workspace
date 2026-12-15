@@ -1,10 +1,22 @@
-## 引擎整体进度核对（2026-12-15）
+## 五项渲染开发与集成验证（2026-12-15）
+
+引擎在 `a310493` 基础上完成 17 个本地提交，最新 `3eb61e6`。本轮未推送引擎分支。变更与验证见[集成索引](tasks/2026-12-15-rendering-integration/README.md)、[同一提交验收](tasks/2026-12-15-rendering-integration/v4.md)和[方案说明](conversations/2026-12-15-rendering-integration.md)。
+
+- [工程设置](tasks/2026-12-15-project-settings/README.md)按启动策略限制反向编辑，同时展示当前设备、实际路径和重启提示。AA 控件保留用户请求，按渐进、实时、独立反射或光栅选择有效方式。
+- [DXR 图材质](tasks/2026-12-15-dxr-graph-materials/README.md)已覆盖主次命中、实例分槽、四套 UV、贴图和可用的 HLSL。依赖像素导数等不支持的图仍保留光栅并提示原因。
+- [原生 D3D12](tasks/2026-12-15-native-camera-effects/README.md)接入共用光栅景深与选中描边，修复实时间接光消费和点光、聚光、矩形光的硬件投影。
+- [Render Graph 与 Frame Inspector](tasks/2026-12-15-inspector-graph/README.md)可追踪依赖、资源版本、寿命和实际绑定。v3 捕获和 v2 兼容已经双向跨后端试开，支持指定边界的冻结资源。逐 Draw 重放与像素历史仍未实现。
+- [混合漫反射](tasks/2026-12-15-hybrid-gi/README.md)、[低样本重建](tasks/2026-12-15-realtime-reconstruction/README.md)和[粗糙金属](tasks/2026-12-15-metal-reflections/README.md)已做逐图对照。11 档反射误差下降，合成成本上升。[24 个 FXC 入口](tasks/2026-12-15-shader-build-cost/v2.md)的 /O3 总编译用时缩短约 83%，/Od 仍有存量诊断。
+
+从提交归档构建，Debug 和 Release 各 31/31 项 CTest，另有 45 项 Debug 和 13 项 Release 的专项全部通过。[一千万三角形测试](tasks/2026-12-15-rendering-integration/v5.md)使用混合后端。额外的完整编辑器测试两版均因独立桌面缺少前台窗口停在 Content 浮窗拖拽前，后续跨窗交互和外部 RenderDoc 未验收。原有 Sandbox、Cornell、R8、构建助手及其协作增量单独保留。
+
+## 引擎整体进度核对（2026-12-15，实施前基线）
 
 [进度、实测和后续建议](conversations/2026-12-15-engine-progress.md)以远端 `master` 的 `a310493` 为准。从 `DevLog02` 标签起共 171 个提交。独立导出的 Windows Debug 构建和 CTest 31/31 通过，另已复测双后端 Frame Inspector、原生 D3D12 的 DXR、抗锯齿、材质图和光栅 GI，以及混合后端的 Project Settings。11 月 19 日的 AA 暂停和原生 12 无硬件光追描述已过时。
 
 严格 11 的软件世界 GI、屏幕 GI 和混合后端的路径追踪专项通过。球面暗点修复的 48 张同参数输出与存档逐一相同。完整编辑器测试在隔离桌面上无法激活 Content 浮窗，跨窗口拖放及后续用例待验。
 
-当前需关注两种组合。严格 11 或 Auto 下先切后端再选路径追踪，仍会重新写入硬件请求。可见物体使用接入输出的图材质会暂停整帧 DXR，撤销后恢复。构建助手、FASTBuild 和本地示例增量仍未进入引擎主线。以下按时间保留各阶段的原始判断。
+在 `a310493` 时发现两种组合问题，后续处理见上方五项集成记录。严格 11 或 Auto 下先切后端再选路径追踪，仍会重新写入硬件请求。可见物体使用接入输出的图材质会暂停整帧 DXR，撤销后恢复。构建助手、FASTBuild 和本地示例增量仍未进入引擎主线。以下按时间保留各阶段的原始判断。
 
 ## DevLog03 预览上线与证据（2026-12-02 更新）
 
