@@ -1,6 +1,12 @@
+## 引擎主线与构建工具同步（2026-12-16）
+
+引擎 `origin/master` 已从 `a310493` 更新到 `9148bf0`。共 18 个提交，包括[五项渲染集成](tasks/2026-12-15-rendering-integration/README.md)的 17 个提交和[构建助手](tasks/2026-11-30-build-assistant/README.md)。已核对远端提交。引擎仓库未带入协作资料、测试输出、Sandbox、R8 或 Cornell 的本机改动。
+
+从最终 Git 树重新导出构建，CMake Debug 和 Release 均为零警告、零错误，CTest 各通过 31/31。Premake 在两种 PowerShell 宿主之间切换时不再重复生成工程，FASTBuild Debug 强制重建命中 67/67。复现、验证和双机测试边界见[构建验收](tasks/2026-11-30-build-assistant/v4.md)。
+
 ## 五项渲染开发与集成验证（2026-12-15）
 
-引擎在 `a310493` 基础上完成 17 个本地提交，最新 `3eb61e6`。本轮未推送引擎分支。变更与验证见[集成索引](tasks/2026-12-15-rendering-integration/README.md)、[同一提交验收](tasks/2026-12-15-rendering-integration/v4.md)和[方案说明](conversations/2026-12-15-rendering-integration.md)。
+引擎在 `a310493` 基础上完成 17 个本地提交，最新 `3eb61e6`。这些提交已于次日推送。变更与验证见[集成索引](tasks/2026-12-15-rendering-integration/README.md)、[同一提交验收](tasks/2026-12-15-rendering-integration/v4.md)和[方案说明](conversations/2026-12-15-rendering-integration.md)。
 
 - [工程设置](tasks/2026-12-15-project-settings/README.md)按启动策略限制反向编辑，同时展示当前设备、实际路径和重启提示。AA 控件保留用户请求，按渐进、实时、独立反射或光栅选择有效方式。
 - [DXR 图材质](tasks/2026-12-15-dxr-graph-materials/README.md)已覆盖主次命中、实例分槽、四套 UV、贴图和可用的 HLSL。依赖像素导数等不支持的图仍保留光栅并提示原因。
