@@ -1,7 +1,7 @@
 # 实时 GI 四项扩展设计
 
 日期：2026-11-19
-状态：设计/分阶段实施，未完成
+**2026-12-31 核对，基线 `9148bf0`。** [M1–M4 均有首版实现和验证](../tasks/2026-11-19-realtime-gi/README.md)，其后增加软件世界探针、[混合漫反射](../tasks/2026-12-15-hybrid-gi/README.md)和[低采样重建](../tasks/2026-12-15-realtime-reconstruction/README.md)。实时 ReSTIR 历史复用存在偏差，渐进参考使用 Uniform。逐物体重投影已用于实时路径追踪，光栅 TAA 仍缺逐物体速度。以下按 11 月提案保留，配置与回退以[当前 GI 说明](../../../docs/GlobalIllumination.md)为准。
 
 ## 目标
 
@@ -113,7 +113,9 @@ struct GlobalIlluminationSettings {
 
 验收：多光源场景、相机/物体运动、闪烁/拖影检查、validation 0；不支持时保留 PathTracing 并报告原因。
 
-## 后端与降级
+## 原提案的后端与降级
+
+当前实现中，严格 D3D11 的 DDGI 可使用屏幕空间探针射线。原生 D3D12 与混合路径在能力、设置和场景允许时使用 DXR。下表只描述最初设想。
 
 | 能力 | native D3D12 | 混合 D3D11+DXR | 严格 D3D11 |
 |---|---|---|---|

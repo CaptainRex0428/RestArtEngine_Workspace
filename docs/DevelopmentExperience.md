@@ -7,10 +7,10 @@ Codex 与 DeepSeek 共用此索引，任务开始按问题查阅，收尾按 [�
 | 材质图、逐材质 HLSL 与贴图 | [MaterialGraph.md](experience/MaterialGraph.md) | 独立程序、颜色空间、UV、射线次级命中、槽覆盖、贴图更新和编译失败恢复 |
 | Rider 与 Windows C++ 工具链 | [RiderMsBuild.md](experience/RiderMsBuild.md) | MSB4019、实际 MSBuild 实例、个人覆盖层、开源项目的干净检出构建 |
 | 实时 GI 颜色传递与预算 | [RealtimeGiVerification.md](experience/RealtimeGiVerification.md) | 接收区、球谐、屏边与遮挡、低采样重建、粗糙金属和分阶段 GPU 计时 |
-| 原生帧检查、离线资源与程序诊断 | [NativeDiagnostics.md](experience/NativeDiagnostics.md) | 资源读写版本、现场绑定、冻结常量、异步帧号、深度分层、旧包与损坏恢复、计时和内存口径 |
+| 原生帧检查、离线资源与程序诊断 | [NativeDiagnostics.md](experience/NativeDiagnostics.md) | 资源读写版本、Pass 前后配对、原始值与读回成本、现场绑定、冻结常量、异步帧号、深度分层、旧包与损坏恢复、计时和内存口径 |
 | 引擎与工程加载反馈 | [LoadingProgress.md](experience/LoadingProgress.md) | 可选观察者、真实资源计数、初始化回调安全、进度完成语义与实际加载页 |
 | RHI、附件与生命周期 | [RhiMigration.md](experience/RhiMigration.md) | 跨端像素与着色器绑定、真实读回、逐 Draw 常量、附件加载、候选发布、DX12 多队列 UI 与最小化退役、失败恢复 |
-| 后端选择、严格模式与混合光追 | [BackendSelection.md](experience/BackendSelection.md) | 主后端与特性、反向编辑、禁用说明、保存重启、命令行覆盖、旧请求兼容与真实派发 |
+| 后端选择、严格模式与混合光追 | [BackendSelection.md](experience/BackendSelection.md) | 启动样例检查、主后端与特性、反向编辑、禁用说明、保存重启、命令行覆盖、旧请求兼容与真实派发 |
 | Pass/Graph/RHI与帧捕获演进 | [概念澄清](learning/PassGraphRhiRelationship.md)、[Inspector提案](design/FrameInspectorEvolution.md)、[RenderDoc工具边界](conversations/2026-11-18-renderdoc-tool-boundary.md) | 区分逻辑阶段/资源依赖/后端命令，理解DX11-DXR互操作、外部抓帧、自研快照与回放边界 |
 | 相机、投影与多视图 | [Camera.md](experience/Camera.md) | 统一矩阵/射线、正交与固定画幅、Camera Actor保存与手势事务、工具预览历史隔离 |
 | 多材质Slot、UV与来源身份 | [MeshAttributes.md](experience/MeshAttributes.md) | 导入面材质、UV接缝、重导入/场景绑定、可选属性缓存和详情可见性 |

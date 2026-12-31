@@ -1,5 +1,7 @@
 # RestArtEngine 构建加速方案：UBA-lite 与分阶段路线（提案，未实现）
 
+**2026-12-31 核对。** 引擎 `9148bf0` 已发布[统一构建脚本与 FASTBuild 接入](../tasks/2026-11-30-build-assistant/README.md)。本机对象缓存和依赖失效已验收，真实双机分发未验收。下文的自研执行器保留为早期提案。
+
 > 状态：**提案，未实现**，不含实现授权。除实验补丁外未改引擎代码。
 > 讨论记录：[2026-11-30 讨论](../conversations/2026-11-30-uba-style-build-acceleration.md)；
 > 实测数据：[构建加速试点](build-acceleration-pilot.md)；

@@ -1,5 +1,7 @@
 # 原生 D3D12 主后端
 
+> 2026-12-31 核对。下文保留首阶段结果。后续已接入[原生 DXR](../2026-11-19-native-dxr/README.md)、[景深与选中描边](../2026-12-15-native-camera-effects/README.md)、[帧检查与 GPU 时间戳](../2026-11-18-native-inspector/README.md)。其余限制见[当前后端进度](../../design/NativeD3D12Backend.md)。
+
 状态：M3 首阶段实现与验收完成；完整功能对齐仍待后续任务。用户已授权直接实现。
 
 目标：独立设备、交换链、RHI 场景与编辑器 UI，在禁止回退时不创建 D3D11 设备；保留严格 D3D11 和 D3D11＋DXR。首阶段覆盖真实网格、材质、相机、Forward/Deferred、阴影、预览、窗口缩放与读回；其余特性须明确能力边界。

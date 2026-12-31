@@ -1,3 +1,9 @@
+## 开发进度核对与接续计划（2026-12-31）
+
+引擎远端与本地主线均为 `9148bf0`，自 12 月 16 日没有新增主线提交。自 `DevLog02` 起共 189 个引擎提交。已核对发布构建的 Git 树、两份 CTest 日志、58 项渲染记录及 1,431 条文件校验值。没有重新运行 GPU 测试。已有[能力、验证和缺口](conversations/2026-12-31-engine-progress.md)与[下一阶段开发提案](design/EnginePlan-2026-12-31.md)可直接续接。
+
+优先修复启动测试仍依赖已删除样例的问题。首个用户可见功能建议做原生 Frame Inspector 的同帧 Pass 对照。本次读到 18 份离线包，已有 7 份可配出 9 对图像。另需补齐前台桌面交互验收和原生 12 的规模测试。后续逐 Draw 局部捕获、HDR 和 NPR 均为提案。本轮仅更新协作资料。
+
 ## 引擎主线与构建工具同步（2026-12-16）
 
 引擎 `origin/master` 已从 `a310493` 更新到 `9148bf0`。共 18 个提交，包括[五项渲染集成](tasks/2026-12-15-rendering-integration/README.md)的 17 个提交和[构建助手](tasks/2026-11-30-build-assistant/README.md)。已核对远端提交。引擎仓库未带入协作资料、测试输出、Sandbox、R8 或 Cornell 的本机改动。
@@ -14,7 +20,7 @@
 - [Render Graph 与 Frame Inspector](tasks/2026-12-15-inspector-graph/README.md)可追踪依赖、资源版本、寿命和实际绑定。v3 捕获和 v2 兼容已经双向跨后端试开，支持指定边界的冻结资源。逐 Draw 重放与像素历史仍未实现。
 - [混合漫反射](tasks/2026-12-15-hybrid-gi/README.md)、[低样本重建](tasks/2026-12-15-realtime-reconstruction/README.md)和[粗糙金属](tasks/2026-12-15-metal-reflections/README.md)已做逐图对照。11 档反射误差下降，合成成本上升。[24 个 FXC 入口](tasks/2026-12-15-shader-build-cost/v2.md)的 /O3 总编译用时缩短约 83%，/Od 仍有存量诊断。
 
-从提交归档构建，Debug 和 Release 各 31/31 项 CTest，另有 45 项 Debug 和 13 项 Release 的专项全部通过。[一千万三角形测试](tasks/2026-12-15-rendering-integration/v5.md)使用混合后端。额外的完整编辑器测试两版均因独立桌面缺少前台窗口停在 Content 浮窗拖拽前，后续跨窗交互和外部 RenderDoc 未验收。原有 Sandbox、Cornell、R8、构建助手及其协作增量单独保留。
+从提交归档构建，Debug 和 Release 各 31/31 项 CTest，另有 45 项 Debug 和 13 项 Release 的专项全部通过。[一千万三角形测试](tasks/2026-12-15-rendering-integration/v5.md)使用混合后端。额外的完整编辑器测试在 `a310493` 和 `3eb61e6` 均因独立桌面缺少前台窗口停在 Content 浮窗拖拽前，后续跨窗交互和外部 RenderDoc 未验收。原有 Sandbox、Cornell、R8、构建助手及其协作增量单独保留。
 
 ## 引擎整体进度核对（2026-12-15，实施前基线）
 

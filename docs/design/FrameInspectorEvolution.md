@@ -1,12 +1,12 @@
 # Frame Inspector 演进方案
 
-状态：原始讨论提案；用户随后授权原生Inspector实现。2026-11-18代码已实现下述M1/M2的受限切片和M3的Draw状态记录，集成验收见[任务](../tasks/2026-11-18-native-inspector/README.md)。M3指定Draw前后图像、M4/M5仍未实现。原讨论基线14a6b0d，对应[讨论](../conversations/2026-11-18-pass-graph-rhi-inspector.md)。
+**2026-12-31 核对，基线 `9148bf0`。** [首版](../tasks/2026-11-18-native-inspector/README.md)已有 M1/M2 的部分能力和 M3 的 Draw 状态记录。[主场景资源图与离线包](../tasks/2026-12-15-inspector-graph/README.md)已补齐逻辑资源版本、依赖、使用区间和绑定导航。M3 指定 Draw 的前后图像、M4/M5 仍未实现。原讨论基线为 `14a6b0d`，见[讨论](../conversations/2026-11-18-pass-graph-rhi-inspector.md)。
 
 ## 已实现切片
 
 两后端可选择最终输出或一个Pass的受支持Before/After附件，保存实际CSM层、raw像素及冻结相机；Before仅含本帧此前初始化的资源。逐Draw记录PSO、Viewport、VS/PS、Actor/材质/section、资源绑定与不可变常量版本，native调用/预算缺口明确partial。`.raframe`保存图像、Draw/常量、两份Shader源码及可用CPU/GPU数据；跨API浏览、损坏/预算拒绝事务均纳入任务验收。CPU多线程时间线、Runtime消息/进程memory和12实际timestamp也已接入。
 
-尚无并排差分、自动资源版本图、所有View捕获、任意Draw前后图像或完整命令/Shader字节码与队列历史。以下M1/M2表格描述的完整目标不能整体标完成；实际支持与数据口径见[公开契约](../../../docs/Diagnostics.md)。
+v3 元数据保存图关系，v2 仍可浏览原有图像。图中有版本也可能没有冻结对应像素。尚无并排差分、所有视图捕获、任意 Draw 前后图像或完整命令、Shader 字节码与队列历史。以下 M1/M2 的目标只完成一部分。实际支持与数据口径见[公开契约](../../../docs/Diagnostics.md)，接续建议见[下一阶段计划](EnginePlan-2026-12-31.md)。
 
 ## 当前问题与准确边界
 

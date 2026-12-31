@@ -1,6 +1,8 @@
 # 材质模板与 Shader 编写方案探讨
 
-状态：**方案提案，未实现**。基线：引擎 `14a6b0d`。相关：[渲染架构学习](../learning/RenderingArchitecture.md)、[讨论记录](../conversations/2026-11-11-rhi-material-system.md)。
+**2026-12-31 核对，基线 `9148bf0`。** 本文的通用模板 API 与材质继承仍属提案。现行[材质图](../tasks/2026-11-30-material-graph/README.md)已有贴图、节点、命名输入、默认值及 Custom HLSL，兼容的图可用于 [DXR 主次命中](../tasks/2026-12-15-dxr-graph-materials/README.md)。图上限为 16 个节点和 4 次贴图采样，当前输出是底色、粗糙度和金属度。
+
+原提案基线为引擎 `14a6b0d`。相关资料见[渲染架构学习](../learning/RenderingArchitecture.md)、[讨论记录](../conversations/2026-11-11-rhi-material-system.md)。
 
 ## 1. 目标与非目标
 
@@ -19,7 +21,7 @@
 - 不在第一阶段做节点图编辑器；
 - 不追求“所有后端完全同一字节码”，跨后端交给平台编译器。
 
-## 2. 现状（已实现）
+## 2. 原提案的实现基线（14a6b0d）
 
 - Shader 为手写 HLSL：`Shaders/Private/Scene.hlsl` 内含 `MaterialAtUv(...)`，`Shaders/Materials/Standard.hlsli` 提供默认材质。
 - 材质数据固定字段：`MaterialAsset { baseColor[3], roughness, metallic, grid, twoSided }`，存 `.rasset`。

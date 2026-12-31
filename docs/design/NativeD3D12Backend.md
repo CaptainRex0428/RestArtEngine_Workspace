@@ -1,6 +1,8 @@
 # 独立 D3D12 主后端与 D3D11 回退（2026-11-18）
 
-状态：**M1启动选择、M2的D3D11实际RHI、M3首阶段独立D3D12场景/UI路径已实现并有GPU证据；M3功能对齐及原生DXR仍为后续方案**。方案起点为引擎 `14a6b0d`；用户授权实施并要求混合模式正式保留。[M1任务](../tasks/2026-11-18-backend-startup/README.md)、[M2任务](../tasks/2026-11-18-rhi-slice/README.md)、[M3任务](../tasks/2026-11-18-native-d3d12/README.md)记录源码、实际范围与未提交状态。下文超出已验证范围的设计仍属提案。
+**2026-12-31 核对，基线 `9148bf0`。** [M1 启动](../tasks/2026-11-18-backend-startup/README.md)、[M2 实际 RHI](../tasks/2026-11-18-rhi-slice/README.md)、[M3 独立场景与 UI](../tasks/2026-11-18-native-d3d12/README.md)已有实现。M4 已覆盖[景深、选中描边和局部灯光](../tasks/2026-12-15-native-camera-effects/README.md)。M5 的[原生 DXR](../tasks/2026-11-19-native-dxr/README.md)已复用 D3D12 主设备和队列。混合模式独立保留。原生 12 仍为实验后端，缺少旧解析光追、GPU 裁剪计数和同口径大场景性能数据。Auto 当前选择严格 11。
+
+下文保留引擎 `14a6b0d` 时的方案及验收目标，后续变化以[集成记录](../tasks/2026-12-15-rendering-integration/README.md)为准。
 关联：[本轮讨论](../conversations/2026-11-18-native-d3d12-backend.md)、[Pass/RHI 学习](../learning/PassGraphRhiRelationship.md)、[此前诊断建议](RenderingDiagnosticsFocus.md)。本方案取代此前“Inspector 先行、RHI 暂缓”的近期优先级，保留 Inspector/HDR 长期目标。
 
 ## 目标与现状缺口
@@ -70,7 +72,7 @@ D3D11 据此处理绑定冲突与执行顺序，D3D12 据此记录资源状态�
 
 M2/M3 按完整纵向切片推进：先简单场景与 UI，随后迁移更多 Pass。具体头文件接口在首个切片前冻结；共享声明、构建入口、App/ImGui 由唯一写入者集成，避免各模块自己拥有设备。
 
-M1已完成启动选择切片；M2已承接网格／常量／场景目标、Shader／图形管线、阴影与Forward/Deferred附件和实际Draw。UI、Outline、DOF、捕获回读、软件光追结构化数据、DXR桥与呈现仍有native边界，迁移详情以[公开执行范围](../../../docs/RenderBackends.md#实际-rhi-执行范围)为准。完整M2资源生命周期契约与M3仍待实施；不得宣称原生D3D12已实现。需要真实 D3D12 才能验收的回退故障在 M3 补齐，M1 用缺失实现／可控故障验证策略。
+M1 阶段已有启动策略矩阵测试，真实设备初始化失败的回退应单独验收。后续 `Rhi.h` 接入两种主设备，主场景已编译逻辑资源版本与执行顺序。上传、底层屏障、部分读回、UI、呈现及 DXR 内部命令仍有后端专用实现。迁移详情见[公开执行范围](../../../docs/RenderBackends.md#实际-rhi-执行范围)。
 
 ## 验证矩阵与风险
 
