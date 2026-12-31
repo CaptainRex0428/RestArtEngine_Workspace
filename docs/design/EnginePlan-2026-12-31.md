@@ -1,6 +1,6 @@
 # RestArtEngine 下一阶段开发计划
 
-**提案，未实现。** 2026-12-31，以引擎 `9148bf0` 为起点。[当前能力和验收依据](../conversations/2026-12-31-engine-progress.md)与本页分开维护。优先级沿用先改善渲染、原生 Frame Inspector 和性能分析，再扩展 PBR 与 NPR 的目标。
+**第一轮已在工作区实施，后续仍为提案。** 本页保留原始排期和验收设计。引擎起点为 `9148bf0`，见[开发前的核对](../conversations/2026-12-31-engine-progress.md)。实际结果分别见 [P0 后端启动](../tasks/2026-12-31-backend-startup/README.md)、[P1 原生帧对照](../tasks/2026-12-31-frame-comparison/README.md)、[P2 编辑器回归](../tasks/2026-12-31-editor-regression/README.md)和 [P3 性能基准](../tasks/2026-12-31-render-benchmark/README.md)。逐 Draw、HDR、NPR 未纳入首轮。
 
 ## 第一轮要回答的两个问题
 

@@ -21,6 +21,7 @@ Codex 与 DeepSeek 共用此索引，任务开始按问题查阅，收尾按 [�
 | 编辑器底栏、命令与文本焦点 | [EditorConsole.md](experience/EditorConsole.md) | 全局底栏布局、命令复用、历史补全、输入透传和 GUI 测试页签延迟 |
 | 原生浮窗、场景目标与输入 | [NativeFloatingWindows.md](experience/NativeFloatingWindows.md) | 面板被主窗口截断、跨窗拾取偏移、主窗口最小化与外浮生命周期 |
 | 大网格性能、缓存与测量 | [MeshPerformance.md](experience/MeshPerformance.md) | 导入后卡顿、保存无响应、拾取耗时、几何／持久化缓存失效或性能对比 |
+| 跨后端渲染性能 | [RenderBenchmark.md](experience/RenderBenchmark.md) | 同场景测三模式、检查帧号与派发、隔离首次上传和比较成本、识别过期对象文件 |
 | 并行开发、片段提交与证据 | [Integration.md](experience/Integration.md) | 共享工作区、多任务同文件、独立提交验收 |
 | 渲染架构学习（RHI/PSO/G-Buffer/CBuffer） | [RenderingArchitecture.md](learning/RenderingArchitecture.md) | 理解 RHI 边界、Pass 图与资源流、延迟渲染、常量打包与源码阅读路线 |
 | 材质模板与 Shader 编写方案 | [MaterialTemplateSystem.md](design/MaterialTemplateSystem.md) | 材质参数 Schema、模板 API、代码生成/变体缓存与 RHI 职责划分 |
@@ -31,7 +32,7 @@ Codex 与 DeepSeek 共用此索引，任务开始按问题查阅，收尾按 [�
 | 资产详情、Slot 材质与环绕预览 | [AssetDetails.md](experience/AssetDetails.md) | 网格默认材质声明、容器保存/缩略图保留、刷新后指针失效、固定中心环绕相机与输入自测 |
 | 渲染预览与 GPU 取证 | [渲染技能](../../.agents/skills/restarengine-rendering/SKILL.md) | 离屏目标、独立窗口像素、热编译、GPU 资源生命周期 |
 | RHI 后处理迁移 | [RhiPostProcessing.md](experience/RhiPostProcessing.md) | 多源绑定、原生纹理导入、阶段归属、文件化 shader 与重载失效、回退验证 |
-| 编辑器全流程自测 | [EditorSmoke.md](experience/EditorSmoke.md) | 非前台会话的窗口激活、测试夹具重入、滚动断言、Project Settings disabled 作用域 |
+| 编辑器全流程自测 | [EditorSmoke.md](experience/EditorSmoke.md) | 常规与进程重启、系统前台和 ImGui 注入、跨窗拖放、停靠与布局恢复、滚动与 disabled 作用域 |
 | 隔离测试与交付 | [交付技能](../../.agents/skills/restarengine-delivery/SKILL.md) | 避免真实工程被自测改写、构建锁、有效证据选择 |
 | 续接、资产迁移与历史审计 | [协作经验](AgentDevelopment.md#续接与证据管理经验)、[历史审计](DevelopmentChanges-AfterDevLog02.md) | 模型切换、旧证据失效、GUID／格式迁移 |
 | 构建加速、PCH/Unity 与分布式编译选型 | [BuildAcceleration.md](experience/BuildAcceleration.md)、[本机助手](tasks/2026-11-30-build-assistant/README.md)、[工具形态续谈](conversations/2026-11-30-uba-style-build-acceleration.md#本轮续谈工具形态与投入边界2026-11-30) | 本机入口、/m 与 /MP、真实耗时、DXC 增量复制、PCH/Unity 取舍、缓存/分布式工具决策；历史测量与新验证分开 |

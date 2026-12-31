@@ -6,7 +6,7 @@
 
 两后端可选择最终输出或一个Pass的受支持Before/After附件，保存实际CSM层、raw像素及冻结相机；Before仅含本帧此前初始化的资源。逐Draw记录PSO、Viewport、VS/PS、Actor/材质/section、资源绑定与不可变常量版本，native调用/预算缺口明确partial。`.raframe`保存图像、Draw/常量、两份Shader源码及可用CPU/GPU数据；跨API浏览、损坏/预算拒绝事务均纳入任务验收。CPU多线程时间线、Runtime消息/进程memory和12实际timestamp也已接入。
 
-v3 元数据保存图关系，v2 仍可浏览原有图像。图中有版本也可能没有冻结对应像素。尚无并排差分、所有视图捕获、任意 Draw 前后图像或完整命令、Shader 字节码与队列历史。以下 M1/M2 的目标只完成一部分。实际支持与数据口径见[公开契约](../../../docs/Diagnostics.md)，接续建议见[下一阶段计划](EnginePlan-2026-12-31.md)。
+v3 元数据保存图关系，v2 仍可浏览原有图像。图中有版本也可能没有冻结对应像素。2026-12-31 的工作区已加入[同一 Pass 前后图、差分和同步像素](../tasks/2026-12-31-frame-comparison/README.md)，覆盖实时和离线。尚无所有视图捕获、任意 Draw 前后图像或完整命令、Shader 字节码与队列历史。以下 M1/M2 的目标只完成一部分。实际支持与数据口径见[公开契约](../../../docs/Diagnostics.md)，接续建议见[下一阶段计划](EnginePlan-2026-12-31.md)。
 
 ## 当前问题与准确边界
 
