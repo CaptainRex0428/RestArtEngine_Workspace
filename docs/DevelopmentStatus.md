@@ -1,6 +1,6 @@
 ## 第一轮渲染诊断与编辑器回归（2026-12-31 至 2027-01-01）
 
-引擎基于 `9148bf0` 的工作区修改，尚未提交到引擎主线。CMake Debug 与 Release 分别通过 31 项 CTest。协作资料单独同步，其他机器仅更新引擎主线时尚无以下新增能力。
+引擎已从 `9148bf0` 更新至 [`1efd367`](https://github.com/CaptainRex0428/RestArtEngine/compare/9148bf0...1efd367)，P0 至 P3 的四个提交均已推送到 `master`。CMake Debug 与 Release 各通过 31 项 CTest。只需更新引擎主线即可使用以下功能和测试脚本。协作记录单独同步，未包含本地项目改动。
 
 - [P0 后端启动](tasks/2026-12-31-backend-startup/README.md)改为从 Git 导出隔离样例，六案通过。另用一次性构建验证原生启动失败后的允许与禁止回退。
 - [P1 Frame Inspector](tasks/2026-12-31-frame-comparison/README.md)支持同帧同 Pass 的前后图、绝对差图、同步采样和峰值，已验证实时、离线及跨设备读包。
